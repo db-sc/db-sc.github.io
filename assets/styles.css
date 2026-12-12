@@ -191,8 +191,8 @@ em { font-style: normal; color: var(--cyan); }
 }
 .planet::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--c); margin-right: 7px; vertical-align: 1px; }
 @media (max-width: 860px) {
-  .orbit-pin { grid-template-columns: 1fr; padding-top: 100px; }
-  .wheel-wrap { width: min(440px, 94vw); }
+  .orbit-pin { grid-template-columns: minmax(0, 1fr); padding-top: 100px; }
+  .wheel-wrap { width: min(440px, calc(100vw - 32px)); }
 }
 
 /* cards */
@@ -495,3 +495,8 @@ em { font-style: normal; color: var(--cyan); }
 @media (max-width: 560px) { .article-nav { grid-template-columns: 1fr; } .article-nav .next { text-align: left; } .prose { font-size: 17px; } }
 .sub .footer { align-items: center; }
 @media (prefers-reduced-motion: reduce) { .hire[open] { animation: none; } .blog-card, .btn { transition: none; } }
+
+@media (max-width: 560px) {
+  .hero-ctas .btn { background: rgba(5, 6, 15, 0.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .hero-ctas .btn--primary { background: var(--ink); }
+}
