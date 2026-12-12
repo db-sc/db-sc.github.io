@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Dheeraj Balodia: writing</title>
+  <link>https://db-sc.github.io/blog/</link>
+  <atom:link href="https://db-sc.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>AI and architecture, explained simply.</description>
+  <language>en</language>
+  <item>
+    <title>What MCP actually does, in plain words</title>
+    <link>https://db-sc.github.io/blog/mcp-explained/</link>
+    <guid isPermaLink="true">https://db-sc.github.io/blog/mcp-explained/</guid>
+    <pubDate>Sat, 12 Dec 2026 08:00:00 +0000</pubDate>
+    <description>The Model Context Protocol is one standard plug between AI applications and the tools and data they need. What it is, how a request flows and when to use it.</description>
+  </item>
+  <item>
+    <title>RAG or fine-tuning? They solve different problems</title>
+    <link>https://db-sc.github.io/blog/rag-vs-fine-tuning/</link>
+    <guid isPermaLink="true">https://db-sc.github.io/blog/rag-vs-fine-tuning/</guid>
+    <pubDate>Sat, 12 Dec 2026 08:00:00 +0000</pubDate>
+    <description>RAG gives a model facts at answer time. Fine-tuning teaches it a habit. How to choose, and why most teams should start with RAG.</description>
+  </item>
+  <item>
+    <title>Start with a modular monolith, split later</title>
+    <link>https://db-sc.github.io/blog/modular-monolith-first/</link>
+    <guid isPermaLink="true">https://db-sc.github.io/blog/modular-monolith-first/</guid>
+    <pubDate>Sat, 12 Dec 2026 08:00:00 +0000</pubDate>
+    <description>Microservices on day one slow most young teams down. How a modular monolith keeps boundaries clean, and the three reasons that justify splitting a module out.</description>
+  </item>
+  <item>
+    <title>5 mistakes teams make with AI agents</title>
+    <link>https://db-sc.github.io/blog/ai-agent-mistakes/</link>
+    <guid isPermaLink="true">https://db-sc.github.io/blog/ai-agent-mistakes/</guid>
+    <pubDate>Sat, 12 Dec 2026 08:00:00 +0000</pubDate>
+    <description>Autonomy before guardrails, no tool-call logs, trusting benchmarks, one giant prompt and ignoring cost per task. What goes wrong with AI agents and what to do instead.</description>
+  </item>
+  <item>
+    <title>Your first architecture should be boring</title>
+    <link>https://db-sc.github.io/blog/boring-architecture/</link>
+    <guid isPermaLink="true">https://db-sc.github.io/blog/boring-architecture/</guid>
+    <pubDate>Sat, 12 Dec 2026 08:00:00 +0000</pubDate>
+    <description>Boring means the whole team understands it, you can debug it at 2 AM and it is cheap to run. Why exciting infrastructure should wait until the problem needs it.</description>
+  </item>
+  <item>
+    <title>Kafka or RabbitMQ? The difference in plain words</title>
+    <link>https://db-sc.github.io/blog/kafka-vs-rabbitmq/</link>
+    <guid isPermaLink="true">https://db-sc.github.io/blog/kafka-vs-rabbitmq/</guid>
+    <pubDate>Sat, 12 Dec 2026 08:00:00 +0000</pubDate>
+    <description>Kafka is a log that keeps events for many readers. RabbitMQ is a queue that hands each job to one worker. How to choose between them, and the mistakes to avoid.</description>
+  </item>
+  <item>
+    <title>Good engineers write code. Great architects delete it.</title>
+    <link>https://db-sc.github.io/blog/delete-code/</link>
+    <guid isPermaLink="true">https://db-sc.github.io/blog/delete-code/</guid>
+    <pubDate>Sat, 12 Dec 2026 08:00:00 +0000</pubDate>
+    <description>Every line you ship has to be read, tested and maintained for years. Where dead code hides, why teams avoid deleting it and how to remove it safely.</description>
+  </item>
+</channel>
+</rss>

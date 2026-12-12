@@ -13,11 +13,13 @@
   <meta property="og:url" content="https://db-sc.github.io/">
   <meta property="og:image" content="https://db-sc.github.io/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@dbalodia">
+  <link rel="alternate" type="application/rss+xml" title="Dheeraj Balodia: writing" href="https://db-sc.github.io/feed.xml">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=2">
+  <link rel="stylesheet" href="assets/styles.css?v=3">
   <script>
     (function () {
       var d = document.documentElement, pref = null;
@@ -39,7 +41,8 @@
     "address": {"@type": "PostalAddress", "addressLocality": "Jaipur", "addressCountry": "IN"},
     "alumniOf": {"@type": "CollegeOrUniversity", "name": "The LNM Institute of Information Technology, Jaipur"},
     "knowsAbout": ["Software architecture", "Agentic AI", "Retrieval-augmented generation", "Large language models", "Model Context Protocol", "Microservices", "Event-driven architecture", "Apache Kafka", "RabbitMQ", "Apache Cassandra", "Redis", "Apache Spark", "Microsoft Azure", "AWS", "Google Cloud", "Kubernetes", "FinTech"],
-    "sameAs": ["https://www.linkedin.com/in/dbalodia", "https://github.com/db-sc"]
+    "email": "mailto:dbalodia@gmail.com",
+    "sameAs": ["https://www.linkedin.com/in/dbalodia", "https://github.com/db-sc", "https://x.com/dbalodia", "https://www.youtube.com/@dbalodia", "https://medium.com/@dbroxx", "https://www.quora.com/profile/Dheeraj-Balodia"]
   }
   </script>
 </head>
@@ -52,11 +55,11 @@
     <a href="#top" class="brand" aria-label="Dheeraj Balodia, back to top"><span class="brand-mark">DB</span><span class="brand-name">Dheeraj Balodia</span></a>
     <nav aria-label="Sections">
       <a href="#journey">Journey</a>
-      <a href="#orbit">Expertise</a>
       <a href="#work">Work</a>
-      <a href="#writing">Writing</a>
+      <a href="blog/">Writing</a>
       <button type="button" class="motion-toggle mono" id="motion-toggle" aria-pressed="true">Motion on</button>
-      <a href="#contact" class="nav-cta">Say hello</a>
+      <button type="button" class="term-btn mono" id="term-open" aria-label="Open terminal mode" title="Terminal mode (press ~)">&gt;_</button>
+      <a href="#hire" class="nav-hire js-hire">Hiring?<span class="hide-xs"> 30-sec view</span></a>
     </nav>
   </header>
 
@@ -67,6 +70,11 @@
       <h1 class="hero-title">Dheeraj<br><span class="grad">Balodia</span></h1>
       <p class="hero-sub">Technical Architect · Agentic AI, RAG &amp; LLM Systems</p>
       <p class="hero-lede">I design cloud platforms that move a lot of data without drama, and AI agents that take the repetitive work off a team.</p>
+      <div class="hero-ctas">
+        <a class="btn btn--primary js-hire" href="#hire">Hiring? 30-sec view</a>
+        <a class="btn js-ask" href="#ask">Ask me anything</a>
+        <button type="button" class="btn btn--ghost tilt-btn" id="tilt-btn" hidden>Tilt to explore</button>
+      </div>
       <a class="scroll-cue" href="#enter"><span>Scroll to enter</span><i aria-hidden="true"></i></a>
     </section>
 
@@ -190,36 +198,55 @@
     <!-- WRITING -->
     <section class="writing" id="writing">
       <h2 class="section-title reveal"><span class="mono">04</span> AI and architecture, explained simply</h2>
-      <p class="section-lede reveal">Short reels and posts on LinkedIn. One idea each, under 30 seconds.</p>
+      <p class="section-lede reveal">Short reels on LinkedIn, each with a longer article here. One idea each. <a href="blog/" class="inline-link">All writing →</a></p>
+      <div class="rail-progress" aria-hidden="true"></div>
       <div class="rail" role="list">
-        <a role="listitem" class="post reveal" href="https://www.linkedin.com/in/dbalodia/recent-activity/all/" target="_blank" rel="noopener">
-          <div class="post-art post-art--paper"><span>RAG or<br><em>fine-tuning?</em></span></div>
-          <h3>RAG or fine-tuning?</h3><p>Facts, use RAG. Behaviour, fine-tune.</p>
-        </a>
-        <a role="listitem" class="post reveal" href="https://www.linkedin.com/in/dbalodia/recent-activity/all/" target="_blank" rel="noopener">
-          <div class="post-art post-art--grid"><span>MCP,<br><em>explained</em></span></div>
-          <h3>What MCP actually does</h3><p>One standard plug between models and tools.</p>
-        </a>
-        <a role="listitem" class="post reveal" href="https://www.linkedin.com/in/dbalodia/recent-activity/all/" target="_blank" rel="noopener">
-          <img src="assets/img/modular-monolith.webp" alt="Reel cover: start with a modular monolith" loading="lazy" width="540" height="960">
-          <h3>Start simple, split later</h3><p>A modular monolith first. Split with a reason.</p>
-        </a>
-        <a role="listitem" class="post reveal" href="https://www.linkedin.com/in/dbalodia/recent-activity/all/" target="_blank" rel="noopener">
-          <img src="assets/img/agent-mistakes.webp" alt="Reel cover: five mistakes teams make with AI agents" loading="lazy" width="540" height="960">
-          <h3>5 mistakes with AI agents</h3><p>Treat an agent like a new hire.</p>
-        </a>
-        <a role="listitem" class="post reveal" href="https://www.linkedin.com/in/dbalodia/recent-activity/all/" target="_blank" rel="noopener">
-          <img src="assets/img/boring-architecture.webp" alt="Reel cover: your first architecture should be boring" loading="lazy" width="540" height="960">
-          <h3>Boring architecture wins</h3><p>If you can debug it at 2 AM, it is good.</p>
-        </a>
-        <a role="listitem" class="post reveal" href="https://www.linkedin.com/in/dbalodia/recent-activity/all/" target="_blank" rel="noopener">
-          <img src="assets/img/kafka-vs-rabbitmq.webp" alt="Reel cover: Kafka vs RabbitMQ in 30 seconds" loading="lazy" width="540" height="960">
-          <h3>Kafka vs RabbitMQ</h3><p>Need to replay? Kafka. Work done once? RabbitMQ.</p>
-        </a>
-        <a role="listitem" class="post reveal" href="https://www.linkedin.com/in/dbalodia/recent-activity/all/" target="_blank" rel="noopener">
-          <img src="assets/img/delete-code.webp" alt="Reel cover: great architects delete code" loading="lazy" width="540" height="960">
-          <h3>Great architects delete code</h3><p>Every line has a cost, even without an invoice.</p>
-        </a>
+        <article class="post reveal" role="listitem">
+          <a class="post-media" href="blog/mcp-explained/" tabindex="-1" aria-hidden="true"><div class="post-art post-art--grid"><span>MCP,<br><em>explained</em></span></div></a>
+          <a class="post-link" href="blog/mcp-explained/"><h3>What MCP actually does</h3><p>One standard plug between models and tools.</p><span class="post-go mono">Read the article →</span></a>
+        </article>
+        <article class="post reveal" role="listitem">
+          <div class="post-media">
+            <video class="js-reel" data-src="assets/reels/rag-vs-finetuning.mp4" poster="assets/img/rag-vs-finetuning.webp" muted playsinline loop preload="none" width="540" height="960" aria-label="30-second reel: RAG or fine-tuning?"></video>
+            <button type="button" class="reel-sound mono" aria-pressed="false">Tap for sound</button>
+          </div>
+          <a class="post-link" href="blog/rag-vs-fine-tuning/"><h3>RAG or fine-tuning?</h3><p>Facts, use RAG. Behaviour, fine-tune.</p><span class="post-go mono">Read the article →</span></a>
+        </article>
+        <article class="post reveal" role="listitem">
+          <div class="post-media">
+            <video class="js-reel" data-src="assets/reels/modular-monolith.mp4" poster="assets/img/modular-monolith.webp" muted playsinline loop preload="none" width="540" height="960" aria-label="30-second reel: Start simple, split later"></video>
+            <button type="button" class="reel-sound mono" aria-pressed="false">Tap for sound</button>
+          </div>
+          <a class="post-link" href="blog/modular-monolith-first/"><h3>Start simple, split later</h3><p>A modular monolith first. Split with a reason.</p><span class="post-go mono">Read the article →</span></a>
+        </article>
+        <article class="post reveal" role="listitem">
+          <div class="post-media">
+            <video class="js-reel" data-src="assets/reels/agent-mistakes.mp4" poster="assets/img/agent-mistakes.webp" muted playsinline loop preload="none" width="540" height="960" aria-label="30-second reel: 5 mistakes with AI agents"></video>
+            <button type="button" class="reel-sound mono" aria-pressed="false">Tap for sound</button>
+          </div>
+          <a class="post-link" href="blog/ai-agent-mistakes/"><h3>5 mistakes with AI agents</h3><p>Treat an agent like a new hire.</p><span class="post-go mono">Read the article →</span></a>
+        </article>
+        <article class="post reveal" role="listitem">
+          <div class="post-media">
+            <video class="js-reel" data-src="assets/reels/boring-architecture.mp4" poster="assets/img/boring-architecture.webp" muted playsinline loop preload="none" width="540" height="960" aria-label="30-second reel: Boring architecture wins"></video>
+            <button type="button" class="reel-sound mono" aria-pressed="false">Tap for sound</button>
+          </div>
+          <a class="post-link" href="blog/boring-architecture/"><h3>Boring architecture wins</h3><p>If you can debug it at 2 AM, it is good.</p><span class="post-go mono">Read the article →</span></a>
+        </article>
+        <article class="post reveal" role="listitem">
+          <div class="post-media">
+            <video class="js-reel" data-src="assets/reels/kafka-vs-rabbitmq.mp4" poster="assets/img/kafka-vs-rabbitmq.webp" muted playsinline loop preload="none" width="540" height="960" aria-label="30-second reel: Kafka vs RabbitMQ"></video>
+            <button type="button" class="reel-sound mono" aria-pressed="false">Tap for sound</button>
+          </div>
+          <a class="post-link" href="blog/kafka-vs-rabbitmq/"><h3>Kafka vs RabbitMQ</h3><p>Need to replay? Kafka. Work done once? RabbitMQ.</p><span class="post-go mono">Read the article →</span></a>
+        </article>
+        <article class="post reveal" role="listitem">
+          <div class="post-media">
+            <video class="js-reel" data-src="assets/reels/delete-code.mp4" poster="assets/img/delete-code.webp" muted playsinline loop preload="none" width="540" height="960" aria-label="30-second reel: Great architects delete code"></video>
+            <button type="button" class="reel-sound mono" aria-pressed="false">Tap for sound</button>
+          </div>
+          <a class="post-link" href="blog/delete-code/"><h3>Great architects delete code</h3><p>Every line has a cost, even without an invoice.</p><span class="post-go mono">Read the article →</span></a>
+        </article>
       </div>
     </section>
 
@@ -252,8 +279,71 @@
         <a class="btn" href="https://github.com/db-sc" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="assets/files/Dheeraj_Balodia_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
       </div>
+      <ul class="social reveal" aria-label="Elsewhere">
+        <li><a href="https://x.com/dbalodia" target="_blank" rel="noopener me">X</a></li>
+        <li><a href="https://www.youtube.com/@dbalodia" target="_blank" rel="noopener me">YouTube</a></li>
+        <li><a href="https://medium.com/@dbroxx" target="_blank" rel="noopener me">Medium</a></li>
+        <li><a href="https://www.quora.com/profile/Dheeraj-Balodia" target="_blank" rel="noopener me">Quora</a></li>
+        <li><a href="feed.xml">RSS</a></li>
+      </ul>
     </section>
   </main>
+
+
+  <!-- RECRUITER: the 30-second view -->
+  <dialog id="hire" class="hire" aria-labelledby="hire-title">
+    <div class="hire-inner">
+      <button type="button" class="x-close js-close" aria-label="Close">×</button>
+      <p class="eyebrow mono">// the 30-second view</p>
+      <h2 id="hire-title">Dheeraj Balodia</h2>
+      <p class="hire-role">Technical Architect · Agentic AI, RAG &amp; LLM systems · Event-driven cloud platforms</p>
+      <ul class="hire-facts">
+        <li><b>9+ years</b> building software, <b>7+ in fintech</b> (hedge-fund administration platforms)</li>
+        <li>Architect of a <b>20+ microservice</b> platform on Azure: gateways, Kubernetes, CI/CD, blue-green</li>
+        <li>A 5 GB data job cut from <b>3–4 hours to under a minute</b> with Spark and Kafka</li>
+        <li>Leads <b>5–7 engineers</b>: design reviews, standards, mentoring</li>
+        <li>Agentic AI: tool calling, RAG on Claude and Azure OpenAI, MCP, guardrails and evals</li>
+      </ul>
+      <div class="hire-grid">
+        <div><h3 class="mono">Roles</h3><p>Solution Architect · Technical Architect · AI Architect</p></div>
+        <div><h3 class="mono">Where</h3><p>UAE · Europe · Australia / NZ. Open to relocating with family.</p></div>
+        <div><h3 class="mono">Notice</h3><p>90 days, negotiable</p></div>
+        <div><h3 class="mono">Based</h3><p>Jaipur, India</p></div>
+      </div>
+      <p class="hire-stack mono">Azure · AWS · GCP · Kubernetes · Kafka · RabbitMQ · Cassandra · Redis · Spark · .NET · Node.js · Python · Next.js · Claude · Azure OpenAI · MCP</p>
+      <div class="hire-actions">
+        <a class="btn btn--primary" href="assets/files/Dheeraj_Balodia_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
+        <a class="btn js-mail" data-u="dbalodia" data-d="gmail.com" href="#contact">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <ul class="social social--hire" aria-label="Elsewhere">
+        <li><a href="https://github.com/db-sc" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://x.com/dbalodia" target="_blank" rel="noopener">X</a></li>
+        <li><a href="https://www.youtube.com/@dbalodia" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://medium.com/@dbroxx" target="_blank" rel="noopener">Medium</a></li>
+        <li><a href="https://www.quora.com/profile/Dheeraj-Balodia" target="_blank" rel="noopener">Quora</a></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <!-- ASK DHEERAJ: in-browser search over my writing (twin.js loads on first open) -->
+  <button type="button" class="ask-fab js-ask" aria-controls="ask-panel" aria-expanded="false"><span class="ask-dot" aria-hidden="true"></span>Ask Dheeraj</button>
+  <section id="ask-panel" class="ask-panel" role="dialog" aria-labelledby="ask-title" hidden>
+    <header class="ask-head">
+      <div>
+        <h2 id="ask-title">Ask Dheeraj</h2>
+        <p class="mono">An AI-style assistant that searches my writing. It runs in your browser, so nothing you type leaves it.</p>
+      </div>
+      <button type="button" class="x-close js-ask-close" aria-label="Close">×</button>
+    </header>
+    <div class="ask-log" aria-live="polite"></div>
+    <div class="ask-chips"></div>
+    <form class="ask-form" autocomplete="off">
+      <label class="sr-only" for="ask-input">Your question</label>
+      <input id="ask-input" name="q" type="text" placeholder="Ask about my experience, stack or posts" maxlength="200" enterkeyhint="send">
+      <button type="submit" class="btn btn--primary">Ask</button>
+    </form>
+  </section>
 
   <footer class="footer mono">
     <span>© 2026 Dheeraj Balodia</span>
@@ -262,7 +352,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="assets/main.js?v=2" defer></script>
-  <script type="module" src="assets/universe.js?v=2"></script>
+  <script src="assets/main.js?v=3" defer></script>
+  <script type="module" src="assets/universe.js?v=3"></script>
 </body>
 </html>

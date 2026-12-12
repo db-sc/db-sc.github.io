@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good engineers write code. Great architects delete it. · Dheeraj Balodia</title>
+<meta name="description" content="Every line you ship has to be read, tested and maintained for years. Where dead code hides, why teams avoid deleting it and how to remove it safely.">
+<link rel="canonical" href="https://db-sc.github.io/blog/delete-code/">
+<meta name="theme-color" content="#05060f">
+<meta name="author" content="Dheeraj Balodia">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Good engineers write code. Great architects delete it. · Dheeraj Balodia">
+<meta property="og:description" content="Every line you ship has to be read, tested and maintained for years. Where dead code hides, why teams avoid deleting it and how to remove it safely.">
+<meta property="og:url" content="https://db-sc.github.io/blog/delete-code/">
+<meta property="og:image" content="https://db-sc.github.io/assets/img/delete-code.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@dbalodia">
+<link rel="alternate" type="application/rss+xml" title="Dheeraj Balodia: writing" href="https://db-sc.github.io/feed.xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/styles.css?v=3">
+<meta property="article:published_time" content="2026-12-12">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Good engineers write code. Great architects delete it.", "description": "Every line you ship has to be read, tested and maintained for years. Where dead code hides, why teams avoid deleting it and how to remove it safely.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "mainEntityOfPage": "https://db-sc.github.io/blog/delete-code/", "url": "https://db-sc.github.io/blog/delete-code/", "wordCount": 656, "keywords": "Software Engineering, Software Architecture, Clean Code", "inLanguage": "en", "author": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/", "sameAs": ["https://www.linkedin.com/in/dbalodia", "https://github.com/db-sc", "https://x.com/dbalodia", "https://www.youtube.com/@dbalodia", "https://medium.com/@dbroxx", "https://www.quora.com/profile/Dheeraj-Balodia"]}, "publisher": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/"}, "image": "https://db-sc.github.io/assets/img/delete-code.webp"}</script>
+</head>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<div class="starbg" aria-hidden="true"></div>
+<header class="nav">
+  <a href="../../" class="brand" aria-label="Dheeraj Balodia, home"><span class="brand-mark">DB</span><span class="brand-name">Dheeraj Balodia</span></a>
+  <nav aria-label="Site">
+    <a href="../../blog/" class="nav-hide-sm">Writing</a>
+    <a href="../../#work" class="nav-hide-sm">Work</a>
+    <a href="../../#hire" class="nav-hire">Hiring? 30-sec view</a>
+  </nav>
+</header>
+<main id="main">
+<article class="article">
+  <header class="article-head">
+    <a class="back mono" href="../">← All writing</a>
+    <h1>Good engineers write code. Great architects delete it.</h1>
+    <p class="article-desc">Every line you ship has to be read, tested and maintained for years. Where dead code hides, why teams avoid deleting it and how to remove it safely.</p>
+    <p class="article-meta mono"><span>Dheeraj Balodia</span><span>12 Dec 2026</span><span>3 min read</span></p>
+    <ul class="tags mono"><li>Software Engineering</li><li>Software Architecture</li><li>Clean Code</li></ul>
+  </header>
+  <figure class="article-reel"><div class="reel-box"><video class="js-reel" src="../../assets/reels/delete-code.mp4" poster="../../assets/img/delete-code.webp" muted playsinline loop preload="none" width="540" height="960" aria-label="30-second reel: Good engineers write code. Great architects delete it."></video><button type="button" class="reel-sound mono" aria-pressed="false">Tap for sound</button></div><figcaption class="mono">The 30-second version</figcaption></figure>
+  <div class="prose">
+<p>Most of the work we celebrate in software is adding things. New features, new services, new endpoints. Deleting code rarely gets a demo or a release note. But over the life of a system, removing the right code is some of the most valuable work a team does.</p>
+<h2 id="every-line-has-a-running-cost">Every line has a running cost</h2>
+<p>A line of code is not a one-time cost. Once it ships, someone has to read it, test it, keep it working with new dependencies and understand it before changing anything nearby. That cost repeats for as long as the code exists, often for years.</p>
+<p>The trouble is that nobody sends an invoice for it. The cost shows up indirectly: slower onboarding, longer builds, more places for bugs to hide and more hesitation before every change.</p>
+<h2 id="where-dead-weight-hides">Where dead weight hides</h2>
+<p>In most mature codebases you find the same kinds of leftovers:</p>
+<ul><li><strong>Old feature flags.</strong> The experiment ended long ago, but both branches are still in the code and every reader has to work out which one is live.</li><li><strong>Endpoints nobody calls.</strong> Added for a client that no longer exists, still deployed, still part of the attack surface.</li><li><strong>Forgotten helpers.</strong> Three slightly different functions that format a date, because nobody knew the first one existed.</li><li><strong>Config for retired environments.</strong> Settings and scripts for servers that were switched off years ago.</li><li><strong>Commented-out code.</strong> Kept "just in case", when version control already keeps it far better.</li></ul>
+<p>Each one is small. Together they make a system heavier than it needs to be.</p>
+<h2 id="why-deleting-feels-risky">Why deleting feels risky</h2>
+<p>Teams avoid deletion for understandable reasons. Nobody is sure what still depends on the code. The person who wrote it has left. Removing it has no visible upside in the next sprint. So it stays, and the pile grows.</p>
+<p>The way out is to make deletion safe and routine, not heroic.</p>
+<h2 id="how-to-delete-safely">How to delete safely</h2>
+<p><strong>Measure before you remove.</strong> Add usage metrics or logs to the endpoint, flag or job you suspect is dead. A few weeks of zero traffic is a far better argument than a guess.</p>
+<p><strong>Deprecate in steps.</strong> Mark it deprecated, warn the callers you know about, then switch it off behind a flag before removing the code. If something breaks, turning it back on is quick.</p>
+<p><strong>Lean on tests and version control.</strong> Good tests tell you what the code actually does. Version control means nothing is truly lost, you can always find it again.</p>
+<p><strong>Give flags an expiry date.</strong> When a feature flag is created, decide when it should be removed and who owns that. Stale flags are one of the easiest wins.</p>
+<p><strong>Delete in small pull requests.</strong> A focused removal is easy to review and easy to revert. A giant cleanup branch is neither.</p>
+<h2 id="a-habit-that-helps">A habit that helps</h2>
+<p>Once a quarter, pick the part of the system people complain about most and ask one question before adding anything to it: what can we take out? Make a short list of candidates, spend a few hours checking usage, then do one or two small removals. It's not much, but done regularly it stops a codebase from slowly silting up.</p>
+<h2 id="make-it-count-as-real-work">Make it count as real work</h2>
+<p>The biggest change is cultural. If a team only counts features shipped, deletion will always lose. So count it. Mention it in reviews, in planning and in demos. "We removed two unused services and a few thousand lines, and the build is faster" is a perfectly good update.</p>
+<p>Fewer lines mean fewer moving parts and less for the next person to learn. The systems that age well are usually not the ones that grew the most. They are the ones where somebody kept removing what was no longer needed.</p>
+<p>Deleting code isn't cleanup for when there is spare time. Its real engineering work, and it deserves to be planned and recognised like any other.</p>
+<p>When did you last delete more code than you wrote in a week?</p>
+  </div>
+  <aside class="article-cta">
+    <p>I write one idea like this every few days on LinkedIn, usually with a 30-second reel.</p>
+    <a class="btn btn--primary" href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener">Follow on LinkedIn</a>
+    <a class="btn" href="../../#ask">Ask me about it</a>
+  </aside>
+  <nav class="article-nav" aria-label="More posts"><a href="../kafka-vs-rabbitmq/" rel="prev"><span class="mono">← Previous</span>Kafka or RabbitMQ? The difference in plain words</a><span></span></nav>
+</article>
+</main>
+<footer class="footer mono">
+  <span>© 2026 Dheeraj Balodia</span>
+  <ul class="social social--foot" aria-label="Elsewhere"><li><a href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener me">LinkedIn</a></li><li><a href="https://github.com/db-sc" target="_blank" rel="noopener me">GitHub</a></li><li><a href="https://x.com/dbalodia" target="_blank" rel="noopener me">X</a></li><li><a href="https://www.youtube.com/@dbalodia" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://medium.com/@dbroxx" target="_blank" rel="noopener me">Medium</a></li><li><a href="https://www.quora.com/profile/Dheeraj-Balodia" target="_blank" rel="noopener me">Quora</a></li></ul>
+  <a href="../../feed.xml">RSS</a>
+</footer>
+<script src="../../assets/sub.js?v=3" defer></script>
+</body>
+</html>

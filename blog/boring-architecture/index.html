@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first architecture should be boring · Dheeraj Balodia</title>
+<meta name="description" content="Boring means the whole team understands it, you can debug it at 2 AM and it is cheap to run. Why exciting infrastructure should wait until the problem needs it.">
+<link rel="canonical" href="https://db-sc.github.io/blog/boring-architecture/">
+<meta name="theme-color" content="#05060f">
+<meta name="author" content="Dheeraj Balodia">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Your first architecture should be boring · Dheeraj Balodia">
+<meta property="og:description" content="Boring means the whole team understands it, you can debug it at 2 AM and it is cheap to run. Why exciting infrastructure should wait until the problem needs it.">
+<meta property="og:url" content="https://db-sc.github.io/blog/boring-architecture/">
+<meta property="og:image" content="https://db-sc.github.io/assets/img/boring-architecture.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@dbalodia">
+<link rel="alternate" type="application/rss+xml" title="Dheeraj Balodia: writing" href="https://db-sc.github.io/feed.xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/styles.css?v=3">
+<meta property="article:published_time" content="2026-12-12">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your first architecture should be boring", "description": "Boring means the whole team understands it, you can debug it at 2 AM and it is cheap to run. Why exciting infrastructure should wait until the problem needs it.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "mainEntityOfPage": "https://db-sc.github.io/blog/boring-architecture/", "url": "https://db-sc.github.io/blog/boring-architecture/", "wordCount": 660, "keywords": "Software Architecture, System Design, Startups", "inLanguage": "en", "author": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/", "sameAs": ["https://www.linkedin.com/in/dbalodia", "https://github.com/db-sc", "https://x.com/dbalodia", "https://www.youtube.com/@dbalodia", "https://medium.com/@dbroxx", "https://www.quora.com/profile/Dheeraj-Balodia"]}, "publisher": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/"}, "image": "https://db-sc.github.io/assets/img/boring-architecture.webp"}</script>
+</head>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<div class="starbg" aria-hidden="true"></div>
+<header class="nav">
+  <a href="../../" class="brand" aria-label="Dheeraj Balodia, home"><span class="brand-mark">DB</span><span class="brand-name">Dheeraj Balodia</span></a>
+  <nav aria-label="Site">
+    <a href="../../blog/" class="nav-hide-sm">Writing</a>
+    <a href="../../#work" class="nav-hide-sm">Work</a>
+    <a href="../../#hire" class="nav-hire">Hiring? 30-sec view</a>
+  </nav>
+</header>
+<main id="main">
+<article class="article">
+  <header class="article-head">
+    <a class="back mono" href="../">← All writing</a>
+    <h1>Your first architecture should be boring</h1>
+    <p class="article-desc">Boring means the whole team understands it, you can debug it at 2 AM and it is cheap to run. Why exciting infrastructure should wait until the problem needs it.</p>
+    <p class="article-meta mono"><span>Dheeraj Balodia</span><span>12 Dec 2026</span><span>3 min read</span></p>
+    <ul class="tags mono"><li>Software Architecture</li><li>System Design</li><li>Startups</li></ul>
+  </header>
+  <figure class="article-reel"><div class="reel-box"><video class="js-reel" src="../../assets/reels/boring-architecture.mp4" poster="../../assets/img/boring-architecture.webp" muted playsinline loop preload="none" width="540" height="960" aria-label="30-second reel: Your first architecture should be boring"></video><button type="button" class="reel-sound mono" aria-pressed="false">Tap for sound</button></div><figcaption class="mono">The 30-second version</figcaption></figure>
+  <div class="prose">
+<p>There is a kind of architecture diagram that looks great in a pitch deck. Event sourcing, a service mesh, five different databases, each one the best tool for its slice of the problem. It's easy to get excited about one of those. For a first version, I think it is almost always the wrong call.</p>
+<h2 id="what-boring-actually-means">What boring actually means</h2>
+<p>Boring doesn't mean old or lazy. It means three things.</p>
+<p><strong>The whole team understands it.</strong> Not just the person who designed it. If one engineer goes on leave and nobody else can explain how a request flows through the system, that's a risk, not a design.</p>
+<p><strong>You can debug it at 2 AM without a diagram.</strong> When something breaks, the path from symptom to cause should be short. One database you can query. Logs in one place. A deploy you can roll back with one command.</p>
+<p><strong>It's cheap to run.</strong> Fewer moving parts means fewer things to host, patch, monitor and pay for. That money and attention can go into the product instead.</p>
+<h2 id="every-exciting-choice-has-a-cost">Every exciting choice has a cost</h2>
+<p>Event sourcing, a service mesh, a graph database next to a document store next to a search cluster: each one is genuinely useful for some problems. Each one is also something new to learn, deploy, secure, monitor and keep upgraded.</p>
+<p>Dan McKinley put this well in his essay "Choose Boring Technology". A team only has a few innovation tokens to spend. Spend one on the thing that makes your product different. Don't spend them all on infrastructure that a well understood database and a simple service could handle.</p>
+<p>The costs show up in places that are easy to miss at design time:</p>
+<ul><li><strong>Hiring and onboarding.</strong> Every unusual component adds weeks before a new engineer is productive.</li><li><strong>Failure modes.</strong> More components means more ways to break, and more combinations of partial failure.</li><li><strong>Operations.</strong> Someone has to own upgrades, backups and capacity for every piece.</li><li><strong>Data consistency.</strong> Spreading data across several stores turns simple questions into distributed-systems problems.</li></ul>
+<h2 id="what-a-boring-first-version-looks-like">What a boring first version looks like</h2>
+<p>For most new products, a sensible starting point looks something like this:</p>
+<ul><li>One deployable application, organised into clear modules.</li><li>One relational database, used well, with migrations in version control.</li><li>A simple background job runner for work that shouldn't block a request.</li><li>Managed services for what you don't want to operate yourself, such as the database, file storage and email.</li><li>Logs, metrics and alerts in one place from day one.</li></ul>
+<p>That setup carries a suprising amount of traffic. Plenty of successful products ran on something very close to it for years.</p>
+<h2 id="save-the-exciting-tools-for-real-problems">Save the exciting tools for real problems</h2>
+<p>None of this means never using the advanced tools. It means using them when the problem actually needs them, and being able to say why.</p>
+<p>Some honest signals:</p>
+<ul><li>You need a full history of changes for audit or replay, and a table of current state isn't enough. Now event sourcing might be worth its cost.</li><li>You run dozens of services and keep rewriting the same retry, encryption and traffic rules in each one. A service mesh might pay off.</li><li>Search over your data is a core feature and the database's built-in search can't keep up. Add a search engine.</li></ul>
+<p>In each case you are adding complexity in exchange for a specific, measured benefit. That's the trade you want to make.</p>
+<h2 id="the-test-i-use">The test I use</h2>
+<p>Before adding a new component, I ask two questions. Could we solve this with what we already run? And if it breaks in the middle of the night, who on the team can fix it?</p>
+<p>If the answers are "yes, mostly" and "not sure", the exciting option can wait.</p>
+<p>Boring systems are not the goal in themselves. They are what lets a small team spend its energy on the product instead of the plumbing.</p>
+<p>What's the most "exciting" thing you've had to undo?</p>
+  </div>
+  <aside class="article-cta">
+    <p>I write one idea like this every few days on LinkedIn, usually with a 30-second reel.</p>
+    <a class="btn btn--primary" href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener">Follow on LinkedIn</a>
+    <a class="btn" href="../../#ask">Ask me about it</a>
+  </aside>
+  <nav class="article-nav" aria-label="More posts"><a href="../ai-agent-mistakes/" rel="prev"><span class="mono">← Previous</span>5 mistakes teams make with AI agents</a><a href="../kafka-vs-rabbitmq/" rel="next" class="next"><span class="mono">Next →</span>Kafka or RabbitMQ? The difference in plain words</a></nav>
+</article>
+</main>
+<footer class="footer mono">
+  <span>© 2026 Dheeraj Balodia</span>
+  <ul class="social social--foot" aria-label="Elsewhere"><li><a href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener me">LinkedIn</a></li><li><a href="https://github.com/db-sc" target="_blank" rel="noopener me">GitHub</a></li><li><a href="https://x.com/dbalodia" target="_blank" rel="noopener me">X</a></li><li><a href="https://www.youtube.com/@dbalodia" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://medium.com/@dbroxx" target="_blank" rel="noopener me">Medium</a></li><li><a href="https://www.quora.com/profile/Dheeraj-Balodia" target="_blank" rel="noopener me">Quora</a></li></ul>
+  <a href="../../feed.xml">RSS</a>
+</footer>
+<script src="../../assets/sub.js?v=3" defer></script>
+</body>
+</html>

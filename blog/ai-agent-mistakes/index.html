@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 mistakes teams make with AI agents · Dheeraj Balodia</title>
+<meta name="description" content="Autonomy before guardrails, no tool-call logs, trusting benchmarks, one giant prompt and ignoring cost per task. What goes wrong with AI agents and what to do instead.">
+<link rel="canonical" href="https://db-sc.github.io/blog/ai-agent-mistakes/">
+<meta name="theme-color" content="#05060f">
+<meta name="author" content="Dheeraj Balodia">
+<meta property="og:type" content="article">
+<meta property="og:title" content="5 mistakes teams make with AI agents · Dheeraj Balodia">
+<meta property="og:description" content="Autonomy before guardrails, no tool-call logs, trusting benchmarks, one giant prompt and ignoring cost per task. What goes wrong with AI agents and what to do instead.">
+<meta property="og:url" content="https://db-sc.github.io/blog/ai-agent-mistakes/">
+<meta property="og:image" content="https://db-sc.github.io/assets/img/agent-mistakes.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@dbalodia">
+<link rel="alternate" type="application/rss+xml" title="Dheeraj Balodia: writing" href="https://db-sc.github.io/feed.xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/styles.css?v=3">
+<meta property="article:published_time" content="2026-12-12">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "5 mistakes teams make with AI agents", "description": "Autonomy before guardrails, no tool-call logs, trusting benchmarks, one giant prompt and ignoring cost per task. What goes wrong with AI agents and what to do instead.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "mainEntityOfPage": "https://db-sc.github.io/blog/ai-agent-mistakes/", "url": "https://db-sc.github.io/blog/ai-agent-mistakes/", "wordCount": 672, "keywords": "AI Agents, LLM, Software Engineering", "inLanguage": "en", "author": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/", "sameAs": ["https://www.linkedin.com/in/dbalodia", "https://github.com/db-sc", "https://x.com/dbalodia", "https://www.youtube.com/@dbalodia", "https://medium.com/@dbroxx", "https://www.quora.com/profile/Dheeraj-Balodia"]}, "publisher": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/"}, "image": "https://db-sc.github.io/assets/img/agent-mistakes.webp"}</script>
+</head>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<div class="starbg" aria-hidden="true"></div>
+<header class="nav">
+  <a href="../../" class="brand" aria-label="Dheeraj Balodia, home"><span class="brand-mark">DB</span><span class="brand-name">Dheeraj Balodia</span></a>
+  <nav aria-label="Site">
+    <a href="../../blog/" class="nav-hide-sm">Writing</a>
+    <a href="../../#work" class="nav-hide-sm">Work</a>
+    <a href="../../#hire" class="nav-hire">Hiring? 30-sec view</a>
+  </nav>
+</header>
+<main id="main">
+<article class="article">
+  <header class="article-head">
+    <a class="back mono" href="../">← All writing</a>
+    <h1>5 mistakes teams make with AI agents</h1>
+    <p class="article-desc">Autonomy before guardrails, no tool-call logs, trusting benchmarks, one giant prompt and ignoring cost per task. What goes wrong with AI agents and what to do instead.</p>
+    <p class="article-meta mono"><span>Dheeraj Balodia</span><span>12 Dec 2026</span><span>3 min read</span></p>
+    <ul class="tags mono"><li>AI Agents</li><li>LLM</li><li>Software Engineering</li></ul>
+  </header>
+  <figure class="article-reel"><div class="reel-box"><video class="js-reel" src="../../assets/reels/agent-mistakes.mp4" poster="../../assets/img/agent-mistakes.webp" muted playsinline loop preload="none" width="540" height="960" aria-label="30-second reel: 5 mistakes teams make with AI agents"></video><button type="button" class="reel-sound mono" aria-pressed="false">Tap for sound</button></div><figcaption class="mono">The 30-second version</figcaption></figure>
+  <div class="prose">
+<p>AI agents are moving from demos into real workflows. By agent I mean a model that can decide on steps and call tools, not one that only answers a question. That's powerful, and it also means the failure modes look more like distributed-systems problems than chatbot problems.</p>
+<p>Here are the five mistakes I see most often, and what to do instead.</p>
+<h2 id="1-autonomy-before-guardrails">1. Autonomy before guardrails</h2>
+<p>The demo works, so the agent gets access to everything: send emails, update records, run scripts. Then one odd input sends it down the wrong path and nothing stops it.</p>
+<p>Start the other way around. Give the agent the smallest set of permissions that does the job. Make tools read-only where you can. Put a human approval step in front of anything that sends, pays, deletes or can't be undone. Limit how many steps or tool calls one run can make. You can always loosen these later, once you have evidence that it behaves.</p>
+<h2 id="2-no-logging-of-tool-calls">2. No logging of tool calls</h2>
+<p>When a normal service fails, you look at the logs. When an agent fails, many teams find they have the final answer and nothing else. Which tools did it call? With what arguments? What came back? Why did it choose that path?</p>
+<p>Treat every agent run like a trace. Log the prompt version, every tool call with its inputs and outputs, the intermediate decisions and the final result, all tied to one run id. It costs a little storage and saves hours the first time someone asks "why did it do that?"</p>
+<h2 id="3-trusting-benchmarks-instead-of-your-own-data">3. Trusting benchmarks instead of your own data</h2>
+<p>Public benchmarks are useful for picking a shortlist of models. They don't tell you how a model will do on your documents, your tools and your users' strange questions.</p>
+<p>Build a small evaluation set from real cases: 50 to 100 tasks with the expected outcome. Run it every time you change the model, the prompt or a tool. Track success rate, cost and time per task. It doesn't need to be fancy; a spreadsheet and a script is fine to start with. What matters is that changes are measured, not guessed.</p>
+<h2 id="4-one-giant-prompt-that-nobody-can-debug">4. One giant prompt that nobody can debug</h2>
+<p>Agents tend to grow a single prompt that does everything: the persona, ten rules, three output formats and edge cases added after each incident. After a few months nobody knows which line does what, and every fix breaks something else.</p>
+<p>Break the work into smaller steps with clear inputs and outputs. One step classifies the request, one retrieves context, one acts. Keep prompts in version control like code, review changes and test them against your eval set. Smaller pieces are easier to reason about, and easier to swap when a better model comes along.</p>
+<h2 id="5-ignoring-the-cost-per-task">5. Ignoring the cost per task</h2>
+<p>Token prices look tiny, so cost gets ignored untill the monthly bill arrives. Agents loop, retry and call tools, and a single task can quietly turn into dozens of model calls.</p>
+<p>Measure cost per completed task from day one, not cost per call. Set a budget per run and stop when it's exceeded. Use smaller models for simple steps like routing or extraction, and save the bigger model for the hard reasoning. Cache what you can. Often the cheapest improvement is simply fewer steps.</p>
+<h2 id="treat-an-agent-like-a-new-hire">Treat an agent like a new hire</h2>
+<p>The idea that ties all five together is a new hire. You wouldn't give someone admin access on their first day. You'd give them a narrow job, check their work, keep a record of what they did and widen their responsibility as they earn trust.</p>
+<p>Agents deserve the same treatment:</p>
+<ul><li>Small permissions first.</li><li>Every action recorded.</li><li>Judged on your real work, not on someone else's test.</li><li>Clear, reviewable instructions.</li><li>A budget they have to respect.</li></ul>
+<p>None of this is glamorous. It is what separates an agent that impresses in a demo from one a team actually relies on.</p>
+<p>Which of these has bitten your team so far?</p>
+  </div>
+  <aside class="article-cta">
+    <p>I write one idea like this every few days on LinkedIn, usually with a 30-second reel.</p>
+    <a class="btn btn--primary" href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener">Follow on LinkedIn</a>
+    <a class="btn" href="../../#ask">Ask me about it</a>
+  </aside>
+  <nav class="article-nav" aria-label="More posts"><a href="../modular-monolith-first/" rel="prev"><span class="mono">← Previous</span>Start with a modular monolith, split later</a><a href="../boring-architecture/" rel="next" class="next"><span class="mono">Next →</span>Your first architecture should be boring</a></nav>
+</article>
+</main>
+<footer class="footer mono">
+  <span>© 2026 Dheeraj Balodia</span>
+  <ul class="social social--foot" aria-label="Elsewhere"><li><a href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener me">LinkedIn</a></li><li><a href="https://github.com/db-sc" target="_blank" rel="noopener me">GitHub</a></li><li><a href="https://x.com/dbalodia" target="_blank" rel="noopener me">X</a></li><li><a href="https://www.youtube.com/@dbalodia" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://medium.com/@dbroxx" target="_blank" rel="noopener me">Medium</a></li><li><a href="https://www.quora.com/profile/Dheeraj-Balodia" target="_blank" rel="noopener me">Quora</a></li></ul>
+  <a href="../../feed.xml">RSS</a>
+</footer>
+<script src="../../assets/sub.js?v=3" defer></script>
+</body>
+</html>

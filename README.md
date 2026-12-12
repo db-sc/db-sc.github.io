@@ -8,3 +8,5 @@ Live: https://db-sc.github.io
 - Three.js starfield and orbit rings (`assets/universe.js`), GSAP ScrollTrigger for the pinned scenes and reveals (`assets/main.js`).
 - Respects `prefers-reduced-motion`.
 - Design notes: [docs/design-research.md](docs/design-research.md)
+- Blog: posts live in `content/blog/*.md`; run `python tools/build.py` to regenerate `blog/`, `feed.xml`, `sitemap.xml` and `assets/knowledge.json` (the in-browser "Ask Dheeraj" index).
+- Extras: recruiter 30-second view (`#hire`), Ask Dheeraj (`#ask`, BM25 in the browser, no API), terminal mode (press `~`).

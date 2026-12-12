@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What MCP actually does, in plain words · Dheeraj Balodia</title>
+<meta name="description" content="The Model Context Protocol is one standard plug between AI applications and the tools and data they need. What it is, how a request flows and when to use it.">
+<link rel="canonical" href="https://db-sc.github.io/blog/mcp-explained/">
+<meta name="theme-color" content="#05060f">
+<meta name="author" content="Dheeraj Balodia">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What MCP actually does, in plain words · Dheeraj Balodia">
+<meta property="og:description" content="The Model Context Protocol is one standard plug between AI applications and the tools and data they need. What it is, how a request flows and when to use it.">
+<meta property="og:url" content="https://db-sc.github.io/blog/mcp-explained/">
+<meta property="og:image" content="https://db-sc.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@dbalodia">
+<link rel="alternate" type="application/rss+xml" title="Dheeraj Balodia: writing" href="https://db-sc.github.io/feed.xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/styles.css?v=3">
+<meta property="article:published_time" content="2026-12-12">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What MCP actually does, in plain words", "description": "The Model Context Protocol is one standard plug between AI applications and the tools and data they need. What it is, how a request flows and when to use it.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "mainEntityOfPage": "https://db-sc.github.io/blog/mcp-explained/", "url": "https://db-sc.github.io/blog/mcp-explained/", "wordCount": 716, "keywords": "AI, MCP, AI Agents", "inLanguage": "en", "author": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/", "sameAs": ["https://www.linkedin.com/in/dbalodia", "https://github.com/db-sc", "https://x.com/dbalodia", "https://www.youtube.com/@dbalodia", "https://medium.com/@dbroxx", "https://www.quora.com/profile/Dheeraj-Balodia"]}, "publisher": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/"}}</script>
+</head>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<div class="starbg" aria-hidden="true"></div>
+<header class="nav">
+  <a href="../../" class="brand" aria-label="Dheeraj Balodia, home"><span class="brand-mark">DB</span><span class="brand-name">Dheeraj Balodia</span></a>
+  <nav aria-label="Site">
+    <a href="../../blog/" class="nav-hide-sm">Writing</a>
+    <a href="../../#work" class="nav-hide-sm">Work</a>
+    <a href="../../#hire" class="nav-hire">Hiring? 30-sec view</a>
+  </nav>
+</header>
+<main id="main">
+<article class="article">
+  <header class="article-head">
+    <a class="back mono" href="../">← All writing</a>
+    <h1>What MCP actually does, in plain words</h1>
+    <p class="article-desc">The Model Context Protocol is one standard plug between AI applications and the tools and data they need. What it is, how a request flows and when to use it.</p>
+    <p class="article-meta mono"><span>Dheeraj Balodia</span><span>12 Dec 2026</span><span>3 min read</span></p>
+    <ul class="tags mono"><li>AI</li><li>MCP</li><li>AI Agents</li></ul>
+  </header>
+  <figure class="article-reel"><div class="post-art post-art--grid"><span>MCP,<br><em>explained</em></span></div></figure>
+  <div class="prose">
+<p>If you have used an AI assistant that can read your files, query a database or open a ticket, someone had to wire that up. Before MCP, every assistant and every tool needed its own custom integration. MCP, the Model Context Protocol, is an open standard that replaces those one-off connections with one common plug.</p>
+<h2 id="the-usb-c-comparison">The USB-C comparison</h2>
+<p>The easiest way to think about it is a USB-C port. Your laptop doesnt need a special socket for each brand of monitor or drive. It speaks one standard, and anything that speaks the same standard just works.</p>
+<p>MCP does that for AI applications. A tool or data source is exposed once as an MCP server. Any AI application that supports MCP can then use it. Write the integration once, use it in many places.</p>
+<h2 id="the-three-pieces">The three pieces</h2>
+<p>There are three roles to keep in mind:</p>
+<ul><li><strong>Host:</strong> the application the person is using, such as a chat app or an IDE with an AI assistant.</li><li><strong>Client:</strong> the part inside the host that keeps a connection open to one server.</li><li><strong>Server:</strong> a small program that exposes capabilities, for example "search the wiki" or "read this table".</li></ul>
+<p>A server can offer three kinds of things. <strong>Tools</strong> are actions the model can call, like creating an issue or running a query. <strong>Resources</strong> are data the application can read, like a file or a record. <strong>Prompts</strong> are reusable templates a user can pick. Under the hood the messages are JSON-RPC, and a server can run locally over standard input and output or remotely over HTTP.</p>
+<h2 id="what-happens-in-a-single-request">What happens in a single request</h2>
+<p>Say you ask an assistant: "How many open bugs are tagged payments?"</p>
+<ol><li>The host has already connected to an issue-tracker MCP server and asked which tools it offers. The server described a <code>search_issues</code> tool and its parameters.</li><li>The model sees that tool description next to your question and decides to call it with the right filters.</li><li>The client sends the call to the server. The server runs the real query against the tracker and returns the result.</li><li>The model reads the result and writes the answer for you.</li></ol>
+<p>The model never talks to the tracker directly. It only sees a described tool and the result that comes back. That separation is the whole point.</p>
+<h2 id="why-architects-should-care">Why architects should care</h2>
+<p>From an architecture point of view, MCP is mostly about boundaries.</p>
+<p><strong>Fewer integrations to maintain.</strong> Without a standard, connecting five AI apps to five systems can mean twenty-five integrations. With MCP it is closer to five servers and five clients.</p>
+<p><strong>A clear security edge.</strong> The server is where you decide what is allowed. It can use its own credentials, stay read-only, filter rows and log every call. The model gets capabilities, not passwords.</p>
+<p><strong>Swappable models.</strong> Because tools are described in a standard way, you can change the model or the host application without rewriting your integrations.</p>
+<p><strong>Reusable tools.</strong> A good internal server, like "search our runbooks", becomes something every team can plug in instead of something each team rebuilds.</p>
+<h2 id="what-mcp-does-not-do">What MCP does not do</h2>
+<p>It is worth being clear about the limits too. MCP does not make a model smarter or decide which tool is right. That still depends on good tool descriptions, sensible defaults and evaluation.</p>
+<p>It also doesn't secure things for you. A server that exposes a "run any SQL" tool is exactly as dangerous as it sounds, standard protocol or not.</p>
+<p>A few practical rules I would follow:</p>
+<ul><li>Keep tools narrow and well named. <code>get_invoice_by_id</code> beats <code>database</code>.</li><li>Start read-only. Add write tools once you trust the logs.</li><li>Log every tool call with its inputs and outputs, so a bad run can be explained.</li><li>Treat tool output as untrusted input, since it can contain text that tries to steer the model.</li></ul>
+<h2 id="getting-started">Getting started</h2>
+<p>The fastest way to understand MCP is to build a tiny server. Two tools, a few lines each, plugged into a desktop client. Once you watch a model discover your tool and call it on its own, the idea clicks.</p>
+<p>I put a minimal starter on GitHub for exactly that: <a href="https://github.com/db-sc/mcp-server-starter" target="_blank" rel="noopener">mcp-server-starter</a>.</p>
+<p>What would be the first tool you'd expose to your team's assistant?</p>
+  </div>
+  <aside class="article-cta">
+    <p>I write one idea like this every few days on LinkedIn, usually with a 30-second reel.</p>
+    <a class="btn btn--primary" href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener">Follow on LinkedIn</a>
+    <a class="btn" href="../../#ask">Ask me about it</a>
+  </aside>
+  <nav class="article-nav" aria-label="More posts"><span></span><a href="../rag-vs-fine-tuning/" rel="next" class="next"><span class="mono">Next →</span>RAG or fine-tuning? They solve different problems</a></nav>
+</article>
+</main>
+<footer class="footer mono">
+  <span>© 2026 Dheeraj Balodia</span>
+  <ul class="social social--foot" aria-label="Elsewhere"><li><a href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener me">LinkedIn</a></li><li><a href="https://github.com/db-sc" target="_blank" rel="noopener me">GitHub</a></li><li><a href="https://x.com/dbalodia" target="_blank" rel="noopener me">X</a></li><li><a href="https://www.youtube.com/@dbalodia" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://medium.com/@dbroxx" target="_blank" rel="noopener me">Medium</a></li><li><a href="https://www.quora.com/profile/Dheeraj-Balodia" target="_blank" rel="noopener me">Quora</a></li></ul>
+  <a href="../../feed.xml">RSS</a>
+</footer>
+<script src="../../assets/sub.js?v=3" defer></script>
+</body>
+</html>

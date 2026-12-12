@@ -64,6 +64,128 @@
     });
   });
 
+  // Lazy-load a script once.
+  var loaded = {};
+  function load(src) {
+    if (!loaded[src]) {
+      loaded[src] = new Promise(function (res, rej) {
+        var s = document.createElement('script');
+        s.src = src; s.onload = res; s.onerror = rej;
+        document.head.appendChild(s);
+      });
+    }
+    return loaded[src];
+  }
+
+  // Recruiter "30-second view".
+  var hire = document.getElementById('hire');
+  function openHire(e) {
+    if (e) e.preventDefault();
+    if (!hire || hire.open) return;
+    hire.showModal();
+    root.classList.add('modal-open');
+    if (location.hash !== '#hire') history.replaceState(null, '', '#hire');
+  }
+  if (hire) {
+    hire.addEventListener('close', function () {
+      root.classList.remove('modal-open');
+      if (location.hash === '#hire') history.replaceState(null, '', location.pathname);
+    });
+    hire.addEventListener('click', function (e) { if (e.target === hire) hire.close(); });
+    hire.querySelector('.js-close').addEventListener('click', function () { hire.close(); });
+    document.querySelectorAll('.js-hire').forEach(function (a) { a.addEventListener('click', openHire); });
+  }
+
+  // "Ask Dheeraj": the search engine and knowledge file load on first open.
+  var ask = document.getElementById('ask-panel');
+  var fab = document.querySelector('.ask-fab');
+  function openAsk(e) {
+    if (e) e.preventDefault();
+    if (!ask) return;
+    ask.hidden = false;
+    root.classList.add('ask-open');
+    if (fab) fab.setAttribute('aria-expanded', 'true');
+    load('assets/twin.js?v=3').then(function () { window.AskDheeraj && window.AskDheeraj.init(ask); });
+    setTimeout(function () { var i = ask.querySelector('input'); if (i && window.matchMedia('(pointer: fine)').matches) i.focus(); }, 60);
+  }
+  function closeAsk() {
+    ask.hidden = true;
+    root.classList.remove('ask-open');
+    if (fab) { fab.setAttribute('aria-expanded', 'false'); fab.focus(); }
+  }
+  if (ask) {
+    document.querySelectorAll('.js-ask').forEach(function (a) {
+      a.addEventListener('click', function (e) { if (a === fab && !ask.hidden) { e.preventDefault(); closeAsk(); } else openAsk(e); });
+    });
+    ask.querySelector('.js-ask-close').addEventListener('click', closeAsk);
+    ask.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAsk(); });
+  }
+
+  // Terminal mode: press ~ (or tap >_).
+  function openTerm() { load('assets/term.js?v=3').then(function () { window.DBTerm && window.DBTerm.open(); }); }
+  var tb = document.getElementById('term-open');
+  if (tb) tb.addEventListener('click', openTerm);
+  document.addEventListener('keydown', function (e) {
+    var t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+    if (!typing && (e.key === '~' || e.key === '`') && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); openTerm(); }
+  });
+  window.DBSite = { openHire: openHire, openAsk: openAsk };
+
+  if (location.hash === '#hire') openHire();
+  if (location.hash === '#ask') openAsk();
+
+  // Reels: load when near, play muted while in view, tap for sound.
+  var reduce = root.classList.contains('no-motion');
+  var reels = Array.prototype.slice.call(document.querySelectorAll('.js-reel'));
+  function src(v) { if (!v.src && v.dataset.src) { v.src = v.dataset.src; } }
+  function soundBtn(v) { return v.parentNode.querySelector('.reel-sound'); }
+  function setSound(v, on) {
+    reels.forEach(function (o) {
+      if (o !== v && !o.muted) { o.muted = true; var b = soundBtn(o); if (b) { b.textContent = 'Tap for sound'; b.setAttribute('aria-pressed', 'false'); } }
+    });
+    v.muted = !on;
+    var b = soundBtn(v);
+    if (b) { b.textContent = on ? 'Sound on' : 'Tap for sound'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  }
+  function toggle(v) {
+    src(v);
+    if (v.paused) { setSound(v, true); v.play().catch(function () {}); }
+    else setSound(v, v.muted);
+  }
+  reels.forEach(function (v) {
+    v.addEventListener('click', function () { toggle(v); });
+    var b = soundBtn(v);
+    if (b) b.addEventListener('click', function () { toggle(v); });
+  });
+  if ('IntersectionObserver' in window) {
+    var near = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { src(e.target); near.unobserve(e.target); } });
+    }, { rootMargin: '300px' });
+    var seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.intersectionRatio >= 0.6) { if (!reduce) { src(v); v.play().catch(function () {}); } }
+        else if (!v.paused) { v.pause(); if (!v.muted) setSound(v, false); }
+      });
+    }, { threshold: [0, 0.6] });
+    reels.forEach(function (v) { near.observe(v); seen.observe(v); });
+  }
+
+  // Writing rail: stories-style progress on phones.
+  var rail = document.querySelector('.rail'), prog = document.querySelector('.rail-progress');
+  if (rail && prog) {
+    var items = rail.children;
+    for (var i = 0; i < items.length; i++) prog.appendChild(document.createElement('i'));
+    var bars = prog.children;
+    var mark = function () {
+      var w = items[0].getBoundingClientRect().width + 18;
+      var idx = Math.min(items.length - 1, Math.round(rail.scrollLeft / w));
+      for (var j = 0; j < bars.length; j++) bars[j].className = j < idx ? 'done' : (j === idx ? 'now' : '');
+    };
+    rail.addEventListener('scroll', function () { requestAnimationFrame(mark); }, { passive: true });
+    mark();
+  }
+
   if (root.classList.contains('no-motion') || !window.gsap || !window.ScrollTrigger) {
     root.classList.add('no-motion');
     return;

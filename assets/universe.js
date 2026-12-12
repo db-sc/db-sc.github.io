@@ -143,6 +143,30 @@ window.addEventListener('pointermove', (e) => {
   py = (e.clientY / window.innerHeight - 0.5);
 }, { passive: true });
 
+// Phones: tilt the device to look around. iOS asks for permission, so only on a tap.
+function onTilt(e) {
+  if (e.gamma == null || e.beta == null) return;
+  px = Math.max(-1, Math.min(1, e.gamma / 30)) * 0.6;
+  py = Math.max(-1, Math.min(1, (e.beta - 45) / 30)) * 0.6;
+}
+if (!reduced && window.DeviceOrientationEvent && window.matchMedia('(pointer: coarse)').matches) {
+  const DOE = window.DeviceOrientationEvent;
+  if (typeof DOE.requestPermission === 'function') {
+    const btn = document.getElementById('tilt-btn');
+    if (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', () => {
+        DOE.requestPermission().then((state) => {
+          if (state === 'granted') window.addEventListener('deviceorientation', onTilt, { passive: true });
+          btn.hidden = true;
+        }).catch(() => { btn.hidden = true; });
+      });
+    }
+  } else {
+    window.addEventListener('deviceorientation', onTilt, { passive: true });
+  }
+}
+
 const clock = new THREE.Clock();
 function frame() {
   const t = clock.getElapsedTime();

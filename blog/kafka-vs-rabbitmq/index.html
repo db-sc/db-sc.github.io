@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kafka or RabbitMQ? The difference in plain words · Dheeraj Balodia</title>
+<meta name="description" content="Kafka is a log that keeps events for many readers. RabbitMQ is a queue that hands each job to one worker. How to choose between them, and the mistakes to avoid.">
+<link rel="canonical" href="https://db-sc.github.io/blog/kafka-vs-rabbitmq/">
+<meta name="theme-color" content="#05060f">
+<meta name="author" content="Dheeraj Balodia">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kafka or RabbitMQ? The difference in plain words · Dheeraj Balodia">
+<meta property="og:description" content="Kafka is a log that keeps events for many readers. RabbitMQ is a queue that hands each job to one worker. How to choose between them, and the mistakes to avoid.">
+<meta property="og:url" content="https://db-sc.github.io/blog/kafka-vs-rabbitmq/">
+<meta property="og:image" content="https://db-sc.github.io/assets/img/kafka-vs-rabbitmq.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@dbalodia">
+<link rel="alternate" type="application/rss+xml" title="Dheeraj Balodia: writing" href="https://db-sc.github.io/feed.xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/styles.css?v=3">
+<meta property="article:published_time" content="2026-12-12">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Kafka or RabbitMQ? The difference in plain words", "description": "Kafka is a log that keeps events for many readers. RabbitMQ is a queue that hands each job to one worker. How to choose between them, and the mistakes to avoid.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "mainEntityOfPage": "https://db-sc.github.io/blog/kafka-vs-rabbitmq/", "url": "https://db-sc.github.io/blog/kafka-vs-rabbitmq/", "wordCount": 638, "keywords": "Kafka, RabbitMQ, System Design", "inLanguage": "en", "author": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/", "sameAs": ["https://www.linkedin.com/in/dbalodia", "https://github.com/db-sc", "https://x.com/dbalodia", "https://www.youtube.com/@dbalodia", "https://medium.com/@dbroxx", "https://www.quora.com/profile/Dheeraj-Balodia"]}, "publisher": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/"}, "image": "https://db-sc.github.io/assets/img/kafka-vs-rabbitmq.webp"}</script>
+</head>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<div class="starbg" aria-hidden="true"></div>
+<header class="nav">
+  <a href="../../" class="brand" aria-label="Dheeraj Balodia, home"><span class="brand-mark">DB</span><span class="brand-name">Dheeraj Balodia</span></a>
+  <nav aria-label="Site">
+    <a href="../../blog/" class="nav-hide-sm">Writing</a>
+    <a href="../../#work" class="nav-hide-sm">Work</a>
+    <a href="../../#hire" class="nav-hire">Hiring? 30-sec view</a>
+  </nav>
+</header>
+<main id="main">
+<article class="article">
+  <header class="article-head">
+    <a class="back mono" href="../">← All writing</a>
+    <h1>Kafka or RabbitMQ? The difference in plain words</h1>
+    <p class="article-desc">Kafka is a log that keeps events for many readers. RabbitMQ is a queue that hands each job to one worker. How to choose between them, and the mistakes to avoid.</p>
+    <p class="article-meta mono"><span>Dheeraj Balodia</span><span>12 Dec 2026</span><span>3 min read</span></p>
+    <ul class="tags mono"><li>Kafka</li><li>RabbitMQ</li><li>System Design</li></ul>
+  </header>
+  <figure class="article-reel"><div class="reel-box"><video class="js-reel" src="../../assets/reels/kafka-vs-rabbitmq.mp4" poster="../../assets/img/kafka-vs-rabbitmq.webp" muted playsinline loop preload="none" width="540" height="960" aria-label="30-second reel: Kafka or RabbitMQ? The difference in plain words"></video><button type="button" class="reel-sound mono" aria-pressed="false">Tap for sound</button></div><figcaption class="mono">The 30-second version</figcaption></figure>
+  <div class="prose">
+<p>Kafka and RabbitMQ both move messages between services, so they often end up on the same shortlist. But they are built on different ideas, and once you see the difference the choice usually gets easy.</p>
+<h2 id="kafka-is-a-log">Kafka is a log</h2>
+<p>Think of Kafka as a log book that nobody tears pages out of. Producers append events to the end of a topic. The events stay there for as long as the retention policy says, whether anyone has read them or not.</p>
+<p>Each consumer group keeps its own bookmark, called an offset. One service can be reading today's events while another replays last week. Add a new service next month and it can start from the beginning and build its own view of history.</p>
+<p>Topics are split into partitions, which is how Kafka scales out. Order is guaranteed within a partition, so events with the same key, say one customer, stay in order.</p>
+<h2 id="rabbitmq-is-a-queue">RabbitMQ is a queue</h2>
+<p>RabbitMQ is closer to a post office. A producer sends a message to an exchange, routing rules decide which queue it lands in, and a consumer takes it from that queue. Once the consumer acknowledges it, its gone.</p>
+<p>That model is excellent for distributing work. Ten workers can pull from one queue and each message is handled by one of them. If a worker crashes before acknowledging, the message goes back and another worker picks it up. Routing is flexible too. Direct, topic and fanout exchanges send messages exactly where they need to go, and priorities, per-message expiry and dead-letter queues are built in.</p>
+<h2 id="the-question-that-decides-it">The question that decides it</h2>
+<p>The rule of thumb I use comes down to one question: do you need to replay?</p>
+<ul><li><strong>Need to replay history, or let many independent services read the same events?</strong> Kafka.</li><li><strong>Need each job done once by one worker, with flexible routing?</strong> RabbitMQ.</li></ul>
+<p>Some typical fits:</p>
+<ul><li>Event sourcing, audit trails, change data capture, analytics pipelines and feeding several downstream systems from one stream: Kafka.</li><li>Sending emails, generating reports, resizing images, background jobs and request-reply between services: RabbitMQ.</li></ul>
+<h2 id="things-that-are-easy-to-get-wrong">Things that are easy to get wrong</h2>
+<p><strong>Using Kafka as a job queue.</strong> It can work, but per-message retries, delays and priorities are not what it was designed for, and you end up rebuilding them yourself. Newer Kafka versions are adding queue-style consumption, so check what your version supports before building it by hand.</p>
+<p><strong>Using RabbitMQ as an event store.</strong> If a service needs to rebuild its state from past events, a queue that deletes messages after delivery is the wrong tool. RabbitMQ now has streams, which behave more like a log, but if replay is the core need, Kafka is still the natural fit.</p>
+<p><strong>Ignoring operations.</strong> Kafka is a distributed system with brokers, partitions and replication to plan for. Managed services take away a lot of that work. RabbitMQ is usually simpler to run at moderate scale. Your team's experience matters as much as the feature list.</p>
+<p><strong>Forgetting duplicates and ordering.</strong> Both systems can deliver a message more than once when something fails. Make consumers idempotent, so handling the same message twice does no harm. And don't assume global ordering in Kafka. You only get it per partition.</p>
+<h2 id="can-you-use-both">Can you use both?</h2>
+<p>Yes, and plenty of teams do. A common pattern is Kafka as the backbone for business events, with RabbitMQ handling task queues inside individual services. That's fine, as long as each one is used for what it is good at and not just because it was already there.</p>
+<h2 id="a-short-summary">A short summary</h2>
+<ul><li>Kafka keeps events. Many readers, each with its own position, can replay history.</li><li>RabbitMQ delivers tasks. One worker handles each message, then it is gone.</li><li>Need replay? Kafka. Need work done once? RabbitMQ.</li></ul>
+<p>Which one does your team run, and would you pick it again?</p>
+  </div>
+  <aside class="article-cta">
+    <p>I write one idea like this every few days on LinkedIn, usually with a 30-second reel.</p>
+    <a class="btn btn--primary" href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener">Follow on LinkedIn</a>
+    <a class="btn" href="../../#ask">Ask me about it</a>
+  </aside>
+  <nav class="article-nav" aria-label="More posts"><a href="../boring-architecture/" rel="prev"><span class="mono">← Previous</span>Your first architecture should be boring</a><a href="../delete-code/" rel="next" class="next"><span class="mono">Next →</span>Good engineers write code. Great architects delete it.</a></nav>
+</article>
+</main>
+<footer class="footer mono">
+  <span>© 2026 Dheeraj Balodia</span>
+  <ul class="social social--foot" aria-label="Elsewhere"><li><a href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener me">LinkedIn</a></li><li><a href="https://github.com/db-sc" target="_blank" rel="noopener me">GitHub</a></li><li><a href="https://x.com/dbalodia" target="_blank" rel="noopener me">X</a></li><li><a href="https://www.youtube.com/@dbalodia" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://medium.com/@dbroxx" target="_blank" rel="noopener me">Medium</a></li><li><a href="https://www.quora.com/profile/Dheeraj-Balodia" target="_blank" rel="noopener me">Quora</a></li></ul>
+  <a href="../../feed.xml">RSS</a>
+</footer>
+<script src="../../assets/sub.js?v=3" defer></script>
+</body>
+</html>

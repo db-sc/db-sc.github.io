@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start with a modular monolith, split later · Dheeraj Balodia</title>
+<meta name="description" content="Microservices on day one slow most young teams down. How a modular monolith keeps boundaries clean, and the three reasons that justify splitting a module out.">
+<link rel="canonical" href="https://db-sc.github.io/blog/modular-monolith-first/">
+<meta name="theme-color" content="#05060f">
+<meta name="author" content="Dheeraj Balodia">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Start with a modular monolith, split later · Dheeraj Balodia">
+<meta property="og:description" content="Microservices on day one slow most young teams down. How a modular monolith keeps boundaries clean, and the three reasons that justify splitting a module out.">
+<meta property="og:url" content="https://db-sc.github.io/blog/modular-monolith-first/">
+<meta property="og:image" content="https://db-sc.github.io/assets/img/modular-monolith.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@dbalodia">
+<link rel="alternate" type="application/rss+xml" title="Dheeraj Balodia: writing" href="https://db-sc.github.io/feed.xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/styles.css?v=3">
+<meta property="article:published_time" content="2026-12-12">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Start with a modular monolith, split later", "description": "Microservices on day one slow most young teams down. How a modular monolith keeps boundaries clean, and the three reasons that justify splitting a module out.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "mainEntityOfPage": "https://db-sc.github.io/blog/modular-monolith-first/", "url": "https://db-sc.github.io/blog/modular-monolith-first/", "wordCount": 652, "keywords": "Software Architecture, Microservices, System Design", "inLanguage": "en", "author": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/", "sameAs": ["https://www.linkedin.com/in/dbalodia", "https://github.com/db-sc", "https://x.com/dbalodia", "https://www.youtube.com/@dbalodia", "https://medium.com/@dbroxx", "https://www.quora.com/profile/Dheeraj-Balodia"]}, "publisher": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/"}, "image": "https://db-sc.github.io/assets/img/modular-monolith.webp"}</script>
+</head>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<div class="starbg" aria-hidden="true"></div>
+<header class="nav">
+  <a href="../../" class="brand" aria-label="Dheeraj Balodia, home"><span class="brand-mark">DB</span><span class="brand-name">Dheeraj Balodia</span></a>
+  <nav aria-label="Site">
+    <a href="../../blog/" class="nav-hide-sm">Writing</a>
+    <a href="../../#work" class="nav-hide-sm">Work</a>
+    <a href="../../#hire" class="nav-hire">Hiring? 30-sec view</a>
+  </nav>
+</header>
+<main id="main">
+<article class="article">
+  <header class="article-head">
+    <a class="back mono" href="../">← All writing</a>
+    <h1>Start with a modular monolith, split later</h1>
+    <p class="article-desc">Microservices on day one slow most young teams down. How a modular monolith keeps boundaries clean, and the three reasons that justify splitting a module out.</p>
+    <p class="article-meta mono"><span>Dheeraj Balodia</span><span>12 Dec 2026</span><span>3 min read</span></p>
+    <ul class="tags mono"><li>Software Architecture</li><li>Microservices</li><li>System Design</li></ul>
+  </header>
+  <figure class="article-reel"><div class="reel-box"><video class="js-reel" src="../../assets/reels/modular-monolith.mp4" poster="../../assets/img/modular-monolith.webp" muted playsinline loop preload="none" width="540" height="960" aria-label="30-second reel: Start with a modular monolith, split later"></video><button type="button" class="reel-sound mono" aria-pressed="false">Tap for sound</button></div><figcaption class="mono">The 30-second version</figcaption></figure>
+  <div class="prose">
+<p>A lot of new products start with microservices on day one. It feels like the grown-up choice. In practice it is one of the most common ways for a young team to slow itself down.</p>
+<h2 id="what-microservices-really-cost">What microservices really cost</h2>
+<p>Microservices solve real problems: independent scaling, independent deploys and teams that can work without stepping on each other. But each service brings its own pipeline, deployment, monitoring and on-call surface. A function call becomes a network call that can time out, retry and fail halfway. Data that used to live in one database is now split, so a simple report turns into a distributed query.</p>
+<p>For a small team still working out what the product is, that overhead arrives long before any of the benefits do.</p>
+<h2 id="the-modular-monolith">The modular monolith</h2>
+<p>The alternative is not a big ball of mud. It is a modular monolith: one application and one deploy, but with clean modules inside.</p>
+<p>Each module owns a clear part of the business, say billing, accounts or notifications. It has its own folder or project, its own internal models and a small public interface that other modules use. Other modules never reach into its tables or internals directly.</p>
+<p>The rules that make it work:</p>
+<ul><li><strong>Real boundaries.</strong> Modules talk through explicit interfaces, not by importing each other's internals. Enforce it with project references or an architecture test, not good intentions.</li><li><strong>Data ownership.</strong> Each module owns its tables. If another module needs that data, it asks through the interface.</li><li><strong>Business names.</strong> Modules should match how the business talks about the product, not technical layers.</li></ul>
+<p>You get most of the clarity of services without a network in the middle.</p>
+<h2 id="splitting-becomes-a-cut-not-a-rewrite">Splitting becomes a cut, not a rewrite</h2>
+<p>The payoff comes later. Because each module already has a boundary and owns its data, pulling one out into its own service is mostly mechanical. The interface becomes an API, the in-process call becomes a network call and the module's tables move to their own database. You are cutting along a line that already exists, not untangling years of shared code.</p>
+<p>Martin Fowler made a similar case in his "MonolithFirst" article: it is hard to draw good service boundaries before you understand the domain, and a well structured monolith is a safer place to learn it.</p>
+<h2 id="when-to-split-a-module-out">When to split a module out</h2>
+<p>Split a module out only when you have a concrete reason. The three I look for:</p>
+<ol><li><strong>It needs to scale differently.</strong> One part of the system has very different load, like a heavy import job or a busy public API, and scaling the whole application for it is wasteful.</li><li><strong>Teams keep colliding in the same code.</strong> Two teams keep blocking each other's releases or editing the same files, and a separate deploy would let them move on their own.</li><li><strong>It has to deploy on it's own.</strong> A different release cadence, a different runtime or stricter compliance rules mean it really needs its own lifecycle.</li></ol>
+<p>If none of these apply, keep it in. No reason, no split.</p>
+<h2 id="common-objections">Common objections</h2>
+<p><strong>"We'll have to rewrite it later anyway."</strong> Not if the boundaries are real. That is the whole point of keeping modules clean from day one.</p>
+<p><strong>"A monolith can't scale."</strong> One application can run as many identical instances as you need behind a load balancer. Many products never outgrow that.</p>
+<p><strong>"We want to use different languages."</strong> Sometimes that is a valid reason to split. Often it is a preference, and it comes with a real hiring and maintenance cost.</p>
+<h2 id="the-short-version">The short version</h2>
+<p>Start with one app and clean modules. Give every module a real boundary and its own data. Split a module out when it needs to scale differently, when teams keep colliding, or when it truly has to deploy separately. Until then, enjoy having one thing to build, test and run.</p>
+<p>What made your team split its first service?</p>
+  </div>
+  <aside class="article-cta">
+    <p>I write one idea like this every few days on LinkedIn, usually with a 30-second reel.</p>
+    <a class="btn btn--primary" href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener">Follow on LinkedIn</a>
+    <a class="btn" href="../../#ask">Ask me about it</a>
+  </aside>
+  <nav class="article-nav" aria-label="More posts"><a href="../rag-vs-fine-tuning/" rel="prev"><span class="mono">← Previous</span>RAG or fine-tuning? They solve different problems</a><a href="../ai-agent-mistakes/" rel="next" class="next"><span class="mono">Next →</span>5 mistakes teams make with AI agents</a></nav>
+</article>
+</main>
+<footer class="footer mono">
+  <span>© 2026 Dheeraj Balodia</span>
+  <ul class="social social--foot" aria-label="Elsewhere"><li><a href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener me">LinkedIn</a></li><li><a href="https://github.com/db-sc" target="_blank" rel="noopener me">GitHub</a></li><li><a href="https://x.com/dbalodia" target="_blank" rel="noopener me">X</a></li><li><a href="https://www.youtube.com/@dbalodia" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://medium.com/@dbroxx" target="_blank" rel="noopener me">Medium</a></li><li><a href="https://www.quora.com/profile/Dheeraj-Balodia" target="_blank" rel="noopener me">Quora</a></li></ul>
+  <a href="../../feed.xml">RSS</a>
+</footer>
+<script src="../../assets/sub.js?v=3" defer></script>
+</body>
+</html>

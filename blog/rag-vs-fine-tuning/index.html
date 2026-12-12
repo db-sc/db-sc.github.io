@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG or fine-tuning? They solve different problems · Dheeraj Balodia</title>
+<meta name="description" content="RAG gives a model facts at answer time. Fine-tuning teaches it a habit. How to choose, and why most teams should start with RAG.">
+<link rel="canonical" href="https://db-sc.github.io/blog/rag-vs-fine-tuning/">
+<meta name="theme-color" content="#05060f">
+<meta name="author" content="Dheeraj Balodia">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RAG or fine-tuning? They solve different problems · Dheeraj Balodia">
+<meta property="og:description" content="RAG gives a model facts at answer time. Fine-tuning teaches it a habit. How to choose, and why most teams should start with RAG.">
+<meta property="og:url" content="https://db-sc.github.io/blog/rag-vs-fine-tuning/">
+<meta property="og:image" content="https://db-sc.github.io/assets/img/rag-vs-finetuning.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@dbalodia">
+<link rel="alternate" type="application/rss+xml" title="Dheeraj Balodia: writing" href="https://db-sc.github.io/feed.xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/styles.css?v=3">
+<meta property="article:published_time" content="2026-12-12">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "RAG or fine-tuning? They solve different problems", "description": "RAG gives a model facts at answer time. Fine-tuning teaches it a habit. How to choose, and why most teams should start with RAG.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "mainEntityOfPage": "https://db-sc.github.io/blog/rag-vs-fine-tuning/", "url": "https://db-sc.github.io/blog/rag-vs-fine-tuning/", "wordCount": 816, "keywords": "AI, RAG, LLM", "inLanguage": "en", "author": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/", "sameAs": ["https://www.linkedin.com/in/dbalodia", "https://github.com/db-sc", "https://x.com/dbalodia", "https://www.youtube.com/@dbalodia", "https://medium.com/@dbroxx", "https://www.quora.com/profile/Dheeraj-Balodia"]}, "publisher": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/"}, "image": "https://db-sc.github.io/assets/img/rag-vs-finetuning.webp"}</script>
+</head>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<div class="starbg" aria-hidden="true"></div>
+<header class="nav">
+  <a href="../../" class="brand" aria-label="Dheeraj Balodia, home"><span class="brand-mark">DB</span><span class="brand-name">Dheeraj Balodia</span></a>
+  <nav aria-label="Site">
+    <a href="../../blog/" class="nav-hide-sm">Writing</a>
+    <a href="../../#work" class="nav-hide-sm">Work</a>
+    <a href="../../#hire" class="nav-hire">Hiring? 30-sec view</a>
+  </nav>
+</header>
+<main id="main">
+<article class="article">
+  <header class="article-head">
+    <a class="back mono" href="../">← All writing</a>
+    <h1>RAG or fine-tuning? They solve different problems</h1>
+    <p class="article-desc">RAG gives a model facts at answer time. Fine-tuning teaches it a habit. How to choose, and why most teams should start with RAG.</p>
+    <p class="article-meta mono"><span>Dheeraj Balodia</span><span>12 Dec 2026</span><span>4 min read</span></p>
+    <ul class="tags mono"><li>AI</li><li>RAG</li><li>LLM</li></ul>
+  </header>
+  <figure class="article-reel"><div class="reel-box"><video class="js-reel" src="../../assets/reels/rag-vs-finetuning.mp4" poster="../../assets/img/rag-vs-finetuning.webp" muted playsinline loop preload="none" width="540" height="960" aria-label="30-second reel: RAG or fine-tuning? They solve different problems"></video><button type="button" class="reel-sound mono" aria-pressed="false">Tap for sound</button></div><figcaption class="mono">The 30-second version</figcaption></figure>
+  <div class="prose">
+<p>Every few weeks someone asks me which is better, RAG or fine-tuning. It's a fair question, but it's a bit like asking whether a library card is better than a training course. They do different jobs.</p>
+<h2 id="the-short-version">The short version</h2>
+<p>RAG (retrieval-augmented generation) is an open-book exam. When a question comes in, the system searches your documents, picks the most relevant passages and hands them to the model together with the question. The model answers from what is in front of it, and it can point to where the answer came from.</p>
+<p>Fine-tuning is a training course. You show the model many examples of the input and output you want, and its weights change so it does that thing more naturally. It learns a habit: a tone, a format, a narrow task it repeats thousands of times.</p>
+<p>So the rule of thumb I use is simple. If the problem is facts, use RAG. If the problem is behaviour, fine-tune. If it's both, start with RAG.</p>
+<h2 id="why-facts-belong-in-retrieval">Why facts belong in retrieval</h2>
+<p>Facts change. Prices change, policies change, product docs get rewritten every sprint. If you bake facts into weights, you have to retrain every time they move, and you can never be fully sure which version the model remembers.</p>
+<p>With retrieval, updating a fact means updating a document. The index picks it up and the next answer uses it. You also get citations almost for free, because you know exactly which chunks were passed in. For anything regulated, like finance, that traceability matters alot more than a slightly smoother answer.</p>
+<p>Private data is the other big reason. RAG lets you keep sensitive documents in your own store and apply the access rules you already have, so a user only retrieves what they are allowed to see. With fine-tuning, whatever went into training is inside the model for everyone who can call it.</p>
+<h2 id="where-fine-tuning-actually-wins">Where fine-tuning actually wins</h2>
+<p>Fine-tuning is great when you need consistency that prompting can't reliably give you. A few examples:</p>
+<ul><li>A strict output format, such as a particular JSON shape or a house style for reports.</li><li>A narrow, high-volume task, like sorting support tickets into your own categories.</li><li>A smaller, cheaper model that needs to perform like a bigger one on one specific job.</li></ul>
+<p>In these cases you are not teaching the model new facts. You are teaching it how to behave. Once that behaviour is in the weights you can use shorter prompts, which also cuts latency and cost per call.</p>
+<h2 id="the-common-mistake-fine-tuning-too-early">The common mistake: fine-tuning too early</h2>
+<p>The pattern I see most often goes like this. A team builds a quick prototype, the answers are not good enough, and someone says "we need to fine-tune". Weeks later they have a training pipeline, a dataset that is already out of date and answers that are still wrong, because the real problem was never the model.</p>
+<p>Before you touch training, work through the cheaper levers in this order:</p>
+<ol><li><strong>Chunking.</strong> Are documents split in places that keep the meaning together? A table cut in half is useless to retrieve.</li><li><strong>Retrieval.</strong> Are the right chunks actually coming back? Try hybrid search (keyword plus vector) and read the top results by hand for twenty real questions.</li><li><strong>The prompt.</strong> Is the model told to answer only from the context, and to say when it does not know?</li><li><strong>An eval set.</strong> Write down 50 to 100 real questions with the answers you expect. Without this you are tuning by feel.</li></ol>
+<p>Fixing these four usually gets you most of the way. You also learn a lot about your own data, which you need anyway.</p>
+<h2 id="when-you-really-need-both">When you really need both</h2>
+<p>Sometimes you do need both. A support assistant might need RAG for the current product docs and a light fine-tune so it always answers in the company's tone and format. That's a perfectly good design.</p>
+<p>The order still matters. Get retrieval and evaluation right first, then fine-tune for the behaviour that prompting can't fix. If you fine-tune first, every later change to retrieval has to be re-tested against a model that has already moved.</p>
+<h2 id="a-quick-checklist">A quick checklist</h2>
+<ul><li>The answer depends on information that changes: RAG.</li><li>The answer must cite a source: RAG.</li><li>Different users may see different data: RAG.</li><li>The output must follow a strict format every time: consider fine-tuning.</li><li>One narrow task runs at huge volume: consider fine-tuning a smaller model.</li><li>Not sure yet: build an eval set first, then decide.</li></ul>
+<p>If you want to try the retrieval side yourself, I put a tiny harness on GitHub that compares chunking and retrieval settings with recall@k and MRR: <a href="https://github.com/db-sc/rag-eval-harness" target="_blank" rel="noopener">rag-eval-harness</a>.</p>
+<p>Which one did your team reach for first, and would you make the same call again?</p>
+  </div>
+  <aside class="article-cta">
+    <p>I write one idea like this every few days on LinkedIn, usually with a 30-second reel.</p>
+    <a class="btn btn--primary" href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener">Follow on LinkedIn</a>
+    <a class="btn" href="../../#ask">Ask me about it</a>
+  </aside>
+  <nav class="article-nav" aria-label="More posts"><a href="../mcp-explained/" rel="prev"><span class="mono">← Previous</span>What MCP actually does, in plain words</a><a href="../modular-monolith-first/" rel="next" class="next"><span class="mono">Next →</span>Start with a modular monolith, split later</a></nav>
+</article>
+</main>
+<footer class="footer mono">
+  <span>© 2026 Dheeraj Balodia</span>
+  <ul class="social social--foot" aria-label="Elsewhere"><li><a href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener me">LinkedIn</a></li><li><a href="https://github.com/db-sc" target="_blank" rel="noopener me">GitHub</a></li><li><a href="https://x.com/dbalodia" target="_blank" rel="noopener me">X</a></li><li><a href="https://www.youtube.com/@dbalodia" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://medium.com/@dbroxx" target="_blank" rel="noopener me">Medium</a></li><li><a href="https://www.quora.com/profile/Dheeraj-Balodia" target="_blank" rel="noopener me">Quora</a></li></ul>
+  <a href="../../feed.xml">RSS</a>
+</footer>
+<script src="../../assets/sub.js?v=3" defer></script>
+</body>
+</html>
