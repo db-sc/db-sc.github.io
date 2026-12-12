@@ -57,7 +57,8 @@ scene.add(stars);
 
 // 2. The "system": tilted orbit rings with a spoked wagon wheel at the centre.
 const system = new THREE.Group();
-system.position.set(small ? 0 : 3.2, small ? -1.2 : 0, -6);
+system.position.set(small ? 0.4 : 3.2, small ? -3.6 : 0, -6);
+if (small) system.scale.setScalar(0.75);
 scene.add(system);
 
 function ring(radius, color, opacity, segments = 256) {
