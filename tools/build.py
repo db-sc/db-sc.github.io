@@ -23,6 +23,7 @@ SOCIAL = [
     ("YouTube", "https://www.youtube.com/@dbalodia"),
     ("Medium", "https://medium.com/@dbroxx"),
     ("DEV", "https://dev.to/dbalodia"),
+    ("Hashnode", "https://hashnode.com/@dbalodia"),
     ("Quora", "https://www.quora.com/profile/Dheeraj-Balodia"),
 ]
 
