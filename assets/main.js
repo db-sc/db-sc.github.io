@@ -105,7 +105,7 @@
     ask.hidden = false;
     root.classList.add('ask-open');
     if (fab) fab.setAttribute('aria-expanded', 'true');
-    load('assets/twin.js?v=7').then(function () { window.AskDheeraj && window.AskDheeraj.init(ask); });
+    load('assets/twin.js?v=8').then(function () { window.AskDheeraj && window.AskDheeraj.init(ask); });
     setTimeout(function () { var i = ask.querySelector('input'); if (i && window.matchMedia('(pointer: fine)').matches) i.focus(); }, 60);
   }
   function closeAsk() {
@@ -122,7 +122,7 @@
   }
 
   // Terminal mode: press ~ (or tap >_).
-  function openTerm() { load('assets/term.js?v=7').then(function () { window.DBTerm && window.DBTerm.open(); }); }
+  function openTerm() { load('assets/term.js?v=8').then(function () { window.DBTerm && window.DBTerm.open(); }); }
   var tb = document.getElementById('term-open');
   if (tb) tb.addEventListener('click', openTerm);
   document.addEventListener('keydown', function (e) {
