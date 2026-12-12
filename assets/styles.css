@@ -279,7 +279,7 @@ em { font-style: normal; color: var(--cyan); }
 
 /* ---------- v3: writing rail with reels ---------- */
 .post { display: flex; flex-direction: column; }
-.post-media { position: relative; display: block; border-radius: 16px; overflow: hidden; }
+.post-media { position: relative; display: block; border-radius: 16px; overflow: hidden; text-decoration: none; }
 .post video {
   display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: #0b0d1c;
   border-radius: 16px; border: 1px solid var(--line); cursor: pointer; transition: border-color 0.35s;

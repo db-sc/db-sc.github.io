@@ -29,7 +29,7 @@
     if (loaded) { window.DBTerm && window.DBTerm.open(); return; }
     loaded = true;
     var s = document.createElement('script');
-    s.src = document.querySelector('script[src*="assets/sub.js"]').getAttribute('src').replace(/sub\.js.*$/, 'term.js?v=5');
+    s.src = document.querySelector('script[src*="assets/sub.js"]').getAttribute('src').replace(/sub\.js.*$/, 'term.js?v=6');
     s.onload = function () { window.DBTerm.open(); };
     document.head.appendChild(s);
   }

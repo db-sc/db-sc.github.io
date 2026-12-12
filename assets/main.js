@@ -105,7 +105,7 @@
     ask.hidden = false;
     root.classList.add('ask-open');
     if (fab) fab.setAttribute('aria-expanded', 'true');
-    load('assets/twin.js?v=5').then(function () { window.AskDheeraj && window.AskDheeraj.init(ask); });
+    load('assets/twin.js?v=6').then(function () { window.AskDheeraj && window.AskDheeraj.init(ask); });
     setTimeout(function () { var i = ask.querySelector('input'); if (i && window.matchMedia('(pointer: fine)').matches) i.focus(); }, 60);
   }
   function closeAsk() {
@@ -122,7 +122,7 @@
   }
 
   // Terminal mode: press ~ (or tap >_).
-  function openTerm() { load('assets/term.js?v=5').then(function () { window.DBTerm && window.DBTerm.open(); }); }
+  function openTerm() { load('assets/term.js?v=6').then(function () { window.DBTerm && window.DBTerm.open(); }); }
   var tb = document.getElementById('term-open');
   if (tb) tb.addEventListener('click', openTerm);
   document.addEventListener('keydown', function (e) {
@@ -157,6 +157,15 @@
     var b = soundBtn(v);
     if (b) b.addEventListener('click', function () { toggle(v); });
   });
+  // With a mouse, a row of reels would all play at once, so play the one you point at.
+  var hoverOnly = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (hoverOnly && !reduce) {
+    reels.forEach(function (v) {
+      var card = v.closest('.post') || v;
+      card.addEventListener('mouseenter', function () { src(v); v.play().catch(function () {}); });
+      card.addEventListener('mouseleave', function () { if (v.muted) v.pause(); });
+    });
+  }
   if ('IntersectionObserver' in window) {
     var near = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { src(e.target); near.unobserve(e.target); } });
@@ -164,7 +173,7 @@
     var seen = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         var v = e.target;
-        if (e.intersectionRatio >= 0.6) { if (!reduce) { src(v); v.play().catch(function () {}); } }
+        if (e.intersectionRatio >= 0.6) { if (!reduce && !hoverOnly) { src(v); v.play().catch(function () {}); } }
         else if (!v.paused) { v.pause(); if (!v.muted) setSound(v, false); }
       });
     }, { threshold: [0, 0.6] });
