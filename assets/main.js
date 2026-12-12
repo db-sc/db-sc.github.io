@@ -36,6 +36,18 @@
     layerEls.push(el);
   });
 
+  // Motion toggle: the OS setting is the default; a visitor can override it here.
+  var mt = document.getElementById('motion-toggle');
+  if (mt) {
+    var on = !window.__reduceMotion;
+    mt.textContent = on ? 'Motion on' : 'Motion off';
+    mt.setAttribute('aria-pressed', on ? 'true' : 'false');
+    mt.addEventListener('click', function () {
+      try { localStorage.setItem('motion', on ? 'off' : 'on'); } catch (e) {}
+      location.reload();
+    });
+  }
+
   // Email is assembled at runtime to keep simple scrapers away.
   document.querySelectorAll('.js-mail').forEach(function (a) {
     var addr = a.dataset.u + '@' + a.dataset.d;

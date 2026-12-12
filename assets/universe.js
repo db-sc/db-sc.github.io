@@ -1,7 +1,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
 const canvas = document.getElementById('universe');
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = window.__reduceMotion === true;
 const small = window.innerWidth < 760;
 
 let renderer;
@@ -154,7 +154,7 @@ function frame() {
 
   stars.rotation.z = t * 0.01 + eased * 1.5;
   wheel.rotation.z = t * 0.35 + eased * 12;
-  rings.forEach((r) => { r.holder.rotation.z = t * r.speed * 0.5 + eased * r.speed * 8; });
+  rings.forEach((r, i) => { r.holder.rotation.z = i * 1.9 + t * r.speed * 0.5 + eased * r.speed * 8; });
 
   // As you pass the system, fade it so it never fights the text.
   const near = Math.max(0, Math.min(1, (camera.position.z - system.position.z) / 10));

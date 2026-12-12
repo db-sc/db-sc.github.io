@@ -57,6 +57,11 @@ main, .nav, .footer { position: relative; z-index: 2; }
 .nav nav { display: flex; gap: 22px; align-items: center; font-size: 14px; }
 .nav nav a { text-decoration: none; color: var(--ink-2); transition: color 0.2s; }
 .nav nav a:hover { color: var(--ink); }
+.motion-toggle {
+  background: none; border: 1px solid var(--line); color: var(--ink-2); border-radius: 999px;
+  padding: 6px 12px; font-size: 12px; cursor: pointer;
+}
+.motion-toggle:hover { color: var(--ink); }
 .nav-cta { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink) !important; }
 @media (max-width: 720px) {
   .nav nav a:not(.nav-cta) { display: none; }
