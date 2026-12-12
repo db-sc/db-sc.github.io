@@ -8,7 +8,7 @@
   var LINKS = [
     ['linkedin', 'https://www.linkedin.com/in/dbalodia'], ['github', 'https://github.com/db-sc'],
     ['x', 'https://x.com/dbalodia'], ['youtube', 'https://www.youtube.com/@dbalodia'],
-    ['medium', 'https://medium.com/@dbroxx'], ['quora', 'https://www.quora.com/profile/Dheeraj-Balodia']
+    ['medium', 'https://medium.com/@dbroxx'], ['dev', 'https://dev.to/dbalodia'], ['quora', 'https://www.quora.com/profile/Dheeraj-Balodia']
   ];
   var POSTS = [
     ['mcp-explained', 'What MCP actually does, in plain words'],
