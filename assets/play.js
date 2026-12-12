@@ -131,6 +131,7 @@
         state.log.forEach(function (msg) { row.appendChild(cell(msg)); });
         lane.appendChild(row);
         stage.appendChild(lane);
+        row.scrollLeft = row.scrollWidth;
         state.groups.forEach(function (g, i) {
           var gl = el('div', 'group');
           var lag = state.log.length - g.off;
@@ -141,6 +142,8 @@
           });
           gl.appendChild(track);
           stage.appendChild(gl);
+          var nx = track.querySelector('.next');
+          track.scrollLeft = nx ? Math.max(0, nx.offsetLeft - track.offsetLeft - track.clientWidth / 2) : track.scrollWidth;
           if (i === state.groups.length - 1) gl.classList.add('last');
         });
       } else {

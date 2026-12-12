@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://db-sc.github.io"
 PUBLISHED = "2026-12-12"
 AUTHOR = "Dheeraj Balodia"
-V = "10"  # asset cache-buster, keep in step with index.html
+V = "11"  # asset cache-buster, keep in step with index.html
 
 SOCIAL = [
     ("LinkedIn", "https://www.linkedin.com/in/dbalodia"),
@@ -261,9 +261,10 @@ PLAYS = {
 }
 
 
-def play_block(kind, title, link):
+def play_block(kind, title, link, eyebrow=True):
     _, lede, _ = PLAYS[kind]
-    return (f'<div class="play-embed" id="{kind}"><p class="eyebrow mono">// playground</p>'
+    eb = '<p class="eyebrow mono">// playground</p>' if eyebrow else ""
+    return (f'<div class="play-embed" id="{kind}">{eb}'
             f'<h2>{html.escape(title)}</h2><p class="play-caption">{html.escape(lede)}</p>'
             f'<div data-play="{kind}"><noscript>This interactive demo needs JavaScript.</noscript></div>'
             f'<p class="mono" style="font-size:13px;margin-top:12px">{link}</p></div>')
@@ -277,7 +278,7 @@ def play_embed(kind, pre):
 
 def render_play():
     blocks = "".join(
-        play_block(k, t.replace("Try it: ", ""), f'<a class="inline-link" href="../blog/{slug}/">Read the article →</a>')
+        play_block(k, t.replace("Try it: ", ""), f'<a class="inline-link" href="../blog/{slug}/">Read the article →</a>', eyebrow=False)
         for k, (t, _, slug) in PLAYS.items())
     body = f"""<section class="blog-index play-page">
   <p class="eyebrow mono">// playground</p>
