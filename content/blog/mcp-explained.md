@@ -4,8 +4,7 @@ order: 1
 description: The Model Context Protocol is one standard plug between AI applications and the tools and data they need. What it is, how a request flows and when to use it.
 short: One standard plug between models and tools.
 tags: AI, MCP, AI Agents
-art: grid
-artText: MCP,|explained
+reel: mcp-explained
 ---
 If you have used an AI assistant that can read your files, query a database or open a ticket, someone had to wire that up. Before MCP, every assistant and every tool needed its own custom integration. MCP, the Model Context Protocol, is an open standard that replaces those one-off connections with one common plug.
 
@@ -69,4 +68,4 @@ I put a minimal starter on GitHub for exactly that: [mcp-server-starter](https:/
 
 What would be the first tool you'd expose to your team's assistant?
 
-This started as a [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7537227711010910209/). The conversation in the comments there is worth a read too.
+This started as a [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7537227711010910209/). The conversation in the comments there is worth a read too. There is also a 26-second version on [YouTube](https://youtube.com/shorts/kiJjWJ4hsEA), in my own words.

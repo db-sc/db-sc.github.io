@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=11">
+  <link rel="stylesheet" href="assets/styles.css?v=12">
   <script>
     (function () {
       var d = document.documentElement, pref = null;
@@ -202,7 +202,10 @@
       <div class="rail-progress" aria-hidden="true"></div>
       <div class="rail" role="list">
         <article class="post reveal" role="listitem">
-          <a class="post-media" href="blog/mcp-explained/" tabindex="-1" aria-hidden="true"><div class="post-art post-art--grid"><span>MCP,<br><em>explained</em></span></div></a>
+          <div class="post-media">
+            <video class="js-reel" data-src="assets/reels/mcp-explained.mp4" poster="assets/img/mcp-explained.webp" muted playsinline loop preload="none" width="540" height="960" aria-label="30-second reel: What MCP actually does"></video>
+            <button type="button" class="reel-sound mono" aria-pressed="false">Tap for sound</button>
+          </div>
           <a class="post-link" href="blog/mcp-explained/"><h3>What MCP actually does</h3><p>One standard plug between models and tools.</p><span class="post-go mono">Read the article →</span></a>
         </article>
         <article class="post reveal" role="listitem">
@@ -372,7 +375,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="assets/main.js?v=11" defer></script>
-  <script type="module" src="assets/universe.js?v=11"></script>
+  <script src="assets/main.js?v=12" defer></script>
+  <script type="module" src="assets/universe.js?v=12"></script>
 </body>
 </html>
