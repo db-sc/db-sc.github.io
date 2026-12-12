@@ -71,7 +71,7 @@
 
   // Pick the one or two sentences from a chunk that best match the question.
   function bestSentences(text, terms, n) {
-    var sents = text.match(/[^.!?]+[.!?]+(\s|$)/g) || [text];
+    var sents = text.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/);
     var set = {}; terms.forEach(function (t) { set[t] = 1; });
     var ranked = sents.map(function (s, i) {
       var sc = 0; tokens(s).forEach(function (w) { if (set[w]) sc++; });
@@ -149,7 +149,7 @@
       log = p.querySelector('.ask-log');
       input = p.querySelector('input');
       chips = p.querySelector('.ask-chips');
-      ready = fetch('assets/knowledge.json?v=3').then(function (r) { return r.json(); }).then(build);
+      ready = fetch('assets/knowledge.json?v=4').then(function (r) { return r.json(); }).then(build);
       say('bot', "Hi! This assistant searches what I've written and answers in my own words, with a link to the source. Try one of these, or type your own.");
       SUGGEST.forEach(function (s) {
         var c = el('button', 'ask-chip', s); c.type = 'button';
