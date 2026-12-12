@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://db-sc.github.io"
 PUBLISHED = "2026-12-12"
 AUTHOR = "Dheeraj Balodia"
-V = "4"  # asset cache-buster, keep in step with index.html
+V = "5"  # asset cache-buster, keep in step with index.html
 
 SOCIAL = [
     ("LinkedIn", "https://www.linkedin.com/in/dbalodia"),
@@ -345,7 +345,7 @@ def knowledge(posts):
     for p in posts:
         short = p["short"] if p["short"].endswith(".") else p["short"] + "."
         docs.append({"t": p["title"], "u": f"blog/{p['slug']}/", "k": " ".join(p["tags"]).lower() + " " + p["slug"].replace("-", " "),
-                     "x": f"{p['description']} In short: {short}"})
+                     "x": f"{short} {p['description']}"})
         for head, text in sections(p["body"]):
             docs.append({
                 "t": p["title"] + (f": {head}" if head else ""),

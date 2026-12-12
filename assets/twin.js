@@ -126,7 +126,8 @@
     }
     var top = r.hits[0], text = bestSentences(top.x.d.x, r.terms, 2), src = [top.x.d];
     var second = r.hits[1];
-    if (second && second.s >= top.s * 0.75 && second.x.d.t.split(':')[0] !== top.x.d.t.split(':')[0]) {
+    var sameKind = second && (second.x.d.u.charAt(0) === '#') === (top.x.d.u.charAt(0) === '#');
+    if (second && sameKind && second.s >= top.s * 0.8 && second.x.d.t.split(':')[0] !== top.x.d.t.split(':')[0]) {
       text += ' ' + bestSentences(second.x.d.x, r.terms, 1);
       src.push(second.x.d);
     }
@@ -149,7 +150,7 @@
       log = p.querySelector('.ask-log');
       input = p.querySelector('input');
       chips = p.querySelector('.ask-chips');
-      ready = fetch('assets/knowledge.json?v=4').then(function (r) { return r.json(); }).then(build);
+      ready = fetch('assets/knowledge.json?v=5').then(function (r) { return r.json(); }).then(build);
       say('bot', "Hi! This assistant searches what I've written and answers in my own words, with a link to the source. Try one of these, or type your own.");
       SUGGEST.forEach(function (s) {
         var c = el('button', 'ask-chip', s); c.type = 'button';
