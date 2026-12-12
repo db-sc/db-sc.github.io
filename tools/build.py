@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://db-sc.github.io"
 PUBLISHED = "2026-12-12"
 AUTHOR = "Dheeraj Balodia"
-V = "8"  # asset cache-buster, keep in step with index.html
+V = "9"  # asset cache-buster, keep in step with index.html
 
 SOCIAL = [
     ("LinkedIn", "https://www.linkedin.com/in/dbalodia"),

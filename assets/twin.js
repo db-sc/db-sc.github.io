@@ -150,7 +150,7 @@
       log = p.querySelector('.ask-log');
       input = p.querySelector('input');
       chips = p.querySelector('.ask-chips');
-      ready = fetch('assets/knowledge.json?v=8').then(function (r) { return r.json(); }).then(build);
+      ready = fetch('assets/knowledge.json?v=9').then(function (r) { return r.json(); }).then(build);
       say('bot', "Hi! This assistant searches what I've written and answers in my own words, with a link to the source. Try one of these, or type your own.");
       SUGGEST.forEach(function (s) {
         var c = el('button', 'ask-chip', s); c.type = 'button';
