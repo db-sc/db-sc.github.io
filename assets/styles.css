@@ -47,7 +47,9 @@ main, .nav, .footer { position: relative; z-index: 2; }
   position: fixed; top: 0; left: 0; right: 0; z-index: 10;
   display: flex; align-items: center; justify-content: space-between;
   padding: 16px clamp(16px, 4vw, 48px);
-  background: linear-gradient(to bottom, rgba(5, 6, 15, 0.85), rgba(5, 6, 15, 0));
+  background: rgba(5, 6, 15, 0.55);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(232, 236, 245, 0.06);
 }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-head); font-weight: 600; }
 .brand-mark {
@@ -155,8 +157,8 @@ em { font-style: normal; color: var(--cyan); }
 .wheel-wrap { position: relative; width: min(620px, 92vw); aspect-ratio: 1; margin: 0 auto; }
 .wheel { position: absolute; inset: 0; }
 .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(232, 236, 245, 0.16); }
-.ring-1 { inset: 30%; border-color: rgba(167, 139, 250, 0.35); }
-.ring-2 { inset: 15%; border-color: rgba(125, 211, 252, 0.28); border-style: dashed; }
+.ring-1 { inset: 31%; border-color: rgba(167, 139, 250, 0.35); }
+.ring-2 { inset: 17%; border-color: rgba(125, 211, 252, 0.28); border-style: dashed; }
 .ring-3 { inset: 1%; border-color: rgba(252, 211, 77, 0.22); }
 .spokes {
   position: absolute; inset: 1%; border-radius: 50%;
@@ -165,13 +167,13 @@ em { font-style: normal; color: var(--cyan); }
           mask: radial-gradient(circle, transparent 18%, #000 19%, #000 99%, transparent 100%);
 }
 .core {
-  position: absolute; inset: 40%; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  position: absolute; inset: 42%; z-index: 0; border-radius: 50%; display: grid; place-items: center; text-align: center;
   background: radial-gradient(circle at 35% 30%, #2a2f5a, #0b0d1c 70%);
   box-shadow: 0 0 60px rgba(125, 211, 252, 0.25), inset 0 0 30px rgba(167, 139, 250, 0.25);
   font-family: var(--font-head); font-weight: 600; font-size: clamp(12px, 1.6vw, 16px);
 }
 .planet {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  position: absolute; left: 50%; top: 50%; z-index: 1; transform: translate(-50%, -50%);
   white-space: nowrap; padding: 7px 12px 7px 10px; border-radius: 999px;
   font: 500 clamp(11px, 1.3vw, 13px)/1 var(--font-mono);
   background: rgba(11, 13, 28, 0.88); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
@@ -209,13 +211,14 @@ em { font-style: normal; color: var(--cyan); }
 .writing .section-lede { margin-top: -10px; }
 .rail {
   display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-padding-inline: clamp(16px, 6vw, 96px);
   padding: 8px clamp(16px, 6vw, 96px) 24px; scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent;
 }
 .post {
   flex: 0 0 clamp(200px, 22vw, 250px); scroll-snap-align: start; text-decoration: none;
 }
 .post img, .post-art {
-  width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; border: 1px solid var(--line);
+  width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; border: 1px solid var(--line);
   transition: transform 0.35s ease, border-color 0.35s;
 }
 .post:hover img, .post:hover .post-art { transform: translateY(-6px); border-color: rgba(125, 211, 252, 0.45); }

@@ -3,10 +3,10 @@
 
   // Skill planets for the wagon wheel. Ring radius is a share of the wheel's half-width.
   var layers = [
-    { r: 0.30, dir: 1, speed: 1.0, planets: [
+    { r: 0.38, dir: 1, speed: 1.0, planets: [
       ['Agentic AI', 'ai'], ['RAG & LLMs', 'ai'], ['Claude · Azure OpenAI', 'ai'], ['MCP & evals', 'ai']
     ] },
-    { r: 0.62, dir: -1, speed: 0.6, planets: [
+    { r: 0.66, dir: -1, speed: 0.6, planets: [
       ['Microservices', 'cloud'], ['Kafka', 'data'], ['RabbitMQ', 'data'], ['Cassandra', 'data'],
       ['Redis', 'data'], ['Spark', 'data']
     ] },
