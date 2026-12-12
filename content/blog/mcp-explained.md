@@ -69,4 +69,4 @@ I put a minimal starter on GitHub for exactly that: [mcp-server-starter](https:/
 
 What would be the first tool you'd expose to your team's assistant?
 
-*This started as a [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7537227711010910209/). The conversation in the comments there is worth a read too.*
+This started as a [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7537227711010910209/). The conversation in the comments there is worth a read too.
