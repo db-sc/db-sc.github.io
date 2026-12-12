@@ -20,8 +20,11 @@
   <link rel="stylesheet" href="assets/styles.css">
   <script>
     (function () {
-      var d = document.documentElement;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { d.classList.add('no-motion'); return; }
+      var d = document.documentElement, pref = null;
+      try { pref = localStorage.getItem('motion'); } catch (e) {}
+      var reduce = pref === 'off' || (pref !== 'on' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      window.__reduceMotion = reduce;
+      if (reduce) { d.classList.add('no-motion'); return; }
       d.classList.add('js');
       setTimeout(function () { if (!window.gsap) d.classList.add('no-motion'); }, 4000);
     })();
@@ -52,6 +55,7 @@
       <a href="#orbit">Expertise</a>
       <a href="#work">Work</a>
       <a href="#writing">Writing</a>
+      <button type="button" class="motion-toggle mono" id="motion-toggle" aria-pressed="true">Motion on</button>
       <a href="#contact" class="nav-cta">Say hello</a>
     </nav>
   </header>
