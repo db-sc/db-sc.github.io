@@ -5,6 +5,7 @@ description: RAG gives a model facts at answer time. Fine-tuning teaches it a ha
 short: Facts, use RAG. Behaviour, fine-tune.
 tags: AI, RAG, LLM
 reel: rag-vs-finetuning
+play: quiz
 ---
 Every few weeks someone asks me which is better, RAG or fine-tuning. It's a fair question, but it's a bit like asking whether a library card is better than a training course. They do different jobs.
 

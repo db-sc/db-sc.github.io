@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://db-sc.github.io/</loc><lastmod>2026-12-12</lastmod><priority>1.0</priority></url>
   <url><loc>https://db-sc.github.io/blog/</loc><lastmod>2026-12-12</lastmod><priority>0.8</priority></url>
+  <url><loc>https://db-sc.github.io/play/</loc><lastmod>2026-12-12</lastmod><priority>0.6</priority></url>
   <url><loc>https://db-sc.github.io/blog/mcp-explained/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://db-sc.github.io/blog/rag-vs-fine-tuning/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://db-sc.github.io/blog/modular-monolith-first/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>

@@ -5,6 +5,7 @@ description: Kafka is a log that keeps events for many readers. RabbitMQ is a qu
 short: Need to replay? Kafka. Work done once? RabbitMQ.
 tags: Kafka, RabbitMQ, System Design
 reel: kafka-vs-rabbitmq
+play: kafka
 ---
 Kafka and RabbitMQ both move messages between services, so they often end up on the same shortlist. But they are built on different ideas, and once you see the difference the choice usually gets easy.
 

@@ -30,6 +30,7 @@
         '  contact     email and profiles',
         '  resume      download my resume',
         '  hire        the 30-second recruiter view',
+        '  play        interactive demos  (play kafka, play quiz)',
         '  ask <q>     ask my site assistant',
         '  clear       clear the screen',
         '  exit        close the terminal'];
@@ -78,10 +79,17 @@
       } else location.href = BASE + '#ask';
       return [];
     },
+    play: function (arg) {
+      var a = (arg || '').toLowerCase();
+      var k = /^(kafka|rabbit|rabbitmq|sim)/.test(a) ? 'kafka' : /^(quiz|rag|fine)/.test(a) ? 'quiz' : '';
+      if (k) { go(BASE + 'play/#' + k); return ['opening the ' + (k === 'kafka' ? 'Kafka vs RabbitMQ simulator' : 'RAG or fine-tune quiz') + ' ...']; }
+      return [['play kafka   Kafka vs RabbitMQ simulator', BASE + 'play/#kafka'], ['play quiz    RAG or fine-tune? decision quiz', BASE + 'play/#quiz'],
+        'type "play kafka" or "play quiz"'];
+    },
     clear: function () { out.innerHTML = ''; return []; },
     exit: function () { close(); return []; },
     sudo: function () { return ['nice try.']; },
-    ls: function () { return ['about  skills  projects  blog  contact  resume.pdf']; }
+    ls: function () { return ['about  skills  projects  blog  play  contact  resume.pdf']; }
   };
   CMDS.cv = CMDS.resume; CMDS.quit = CMDS.exit; CMDS.about = CMDS.whoami; CMDS.cls = CMDS.clear;
 
@@ -128,7 +136,7 @@
         '<input id="term-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Command">' +
         '</form>' +
         '<div class="term-keys mono">' +
-          ['help', 'whoami', 'skills', 'projects', 'blog', 'contact', 'hire'].map(function (c) {
+          ['help', 'whoami', 'skills', 'projects', 'blog', 'play', 'contact', 'hire'].map(function (c) {
             return '<button type="button" data-c="' + c + '">' + c + '</button>';
           }).join('') +
         '</div>' +

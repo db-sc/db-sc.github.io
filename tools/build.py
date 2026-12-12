@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://db-sc.github.io"
 PUBLISHED = "2026-12-12"
 AUTHOR = "Dheeraj Balodia"
-V = "9"  # asset cache-buster, keep in step with index.html
+V = "10"  # asset cache-buster, keep in step with index.html
 
 SOCIAL = [
     ("LinkedIn", "https://www.linkedin.com/in/dbalodia"),
@@ -134,7 +134,7 @@ def social_links(cls="social"):
             "</ul>")
 
 
-def page(title, desc, canonical, body, depth, og_type="website", og_image=None, jsonld=None, extra_head=""):
+def page(title, desc, canonical, body, depth, og_type="website", og_image=None, jsonld=None, extra_head="", play=False):
     pre = "../" * depth
     img = og_image or f"{SITE}/assets/og.png"
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
@@ -180,7 +180,7 @@ def page(title, desc, canonical, body, depth, og_type="website", og_image=None, 
   {social_links("social social--foot")}
   <a href="{pre}feed.xml">RSS</a>
 </footer>
-<script src="{pre}assets/sub.js?v={V}" defer></script>
+<script src="{pre}assets/sub.js?v={V}" defer></script>{play_js(pre) if play else ""}
 </body>
 </html>
 """
@@ -234,6 +234,7 @@ def render_post(p, prev, nxt):
   <div class="prose">
 {md_to_html(p["body"])}
   </div>
+  {play_embed(p.get("play"), "../../")}
   <aside class="article-cta">
     <p>I write one idea like this every few days on LinkedIn, usually with a 30-second reel.</p>
     <a class="btn btn--primary" href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener">Follow on LinkedIn</a>
@@ -243,7 +244,52 @@ def render_post(p, prev, nxt):
 </article>"""
     return page(f"{p['title']} · {AUTHOR}", p["description"], p["url"], body, 2,
                 og_type="article", og_image=img, jsonld=ld,
-                extra_head=f'<meta property="article:published_time" content="{PUBLISHED}">\n')
+                extra_head=f'<meta property="article:published_time" content="{PUBLISHED}">\n', play=bool(p.get("play")))
+
+
+def play_js(pre):
+    return f'<script src="{pre}assets/play.js?v={V}" defer></script>'
+
+
+PLAYS = {
+    "kafka": ("Try it: Kafka vs RabbitMQ",
+              "Produce a few messages, add a consumer, then hit Replay. Switch to the queue to see why a job runs once and is gone.",
+              "kafka-vs-rabbitmq"),
+    "quiz": ("Try it: RAG or fine-tune?",
+             "Eight quick questions about your use case. You get a recommendation, the reasons behind it, and a link you can share.",
+             "rag-vs-fine-tuning"),
+}
+
+
+def play_block(kind, title, link):
+    _, lede, _ = PLAYS[kind]
+    return (f'<div class="play-embed" id="{kind}"><p class="eyebrow mono">// playground</p>'
+            f'<h2>{html.escape(title)}</h2><p class="play-caption">{html.escape(lede)}</p>'
+            f'<div data-play="{kind}"><noscript>This interactive demo needs JavaScript.</noscript></div>'
+            f'<p class="mono" style="font-size:13px;margin-top:12px">{link}</p></div>')
+
+
+def play_embed(kind, pre):
+    if not kind:
+        return ""
+    return play_block(kind, PLAYS[kind][0], f'<a class="inline-link" href="{pre}play/">More in the playground →</a>')
+
+
+def render_play():
+    blocks = "".join(
+        play_block(k, t.replace("Try it: ", ""), f'<a class="inline-link" href="../blog/{slug}/">Read the article →</a>')
+        for k, (t, _, slug) in PLAYS.items())
+    body = f"""<section class="blog-index play-page">
+  <p class="eyebrow mono">// playground</p>
+  <h1 class="section-title">Learn it by <span class="grad">playing with it</span></h1>
+  <p class="section-lede">Two small interactive demos that go with my writing. They run in your browser and nothing is sent anywhere.</p>
+  {blocks}
+</section>"""
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "Playground · " + AUTHOR,
+          "url": SITE + "/play/", "author": {"@type": "Person", "name": AUTHOR, "url": SITE + "/"}}
+    return page(f"Playground · {AUTHOR}",
+                "Interactive demos: a Kafka vs RabbitMQ simulator and a RAG or fine-tune decision quiz, by Dheeraj Balodia.",
+                SITE + "/play/", body, 1, jsonld=ld, play=True)
 
 
 def render_index(posts):
@@ -301,7 +347,7 @@ def render_feed(posts):
 
 
 def render_sitemap(posts):
-    urls = [(SITE + "/", "1.0"), (SITE + "/blog/", "0.8")] + [(p["url"], "0.7") for p in posts]
+    urls = [(SITE + "/", "1.0"), (SITE + "/blog/", "0.8"), (SITE + "/play/", "0.6")] + [(p["url"], "0.7") for p in posts]
     rows = "".join(f"\n  <url><loc>{u}</loc><lastmod>{PUBLISHED}</lastmod><priority>{pr}</priority></url>" for u, pr in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{rows}\n</urlset>\n'
 
@@ -335,6 +381,8 @@ SITE_FACTS = [
      "On GitHub (db-sc) I keep small demo projects: rag-eval-harness compares chunking and retrieval settings with recall@k and MRR, and mcp-server-starter is a minimal MCP server with two example tools for Claude Desktop."),
     ("Contact", "#contact", "contact email reach linkedin social x twitter youtube medium quora",
      "You can email me at dbalodia@gmail.com or connect on LinkedIn at linkedin.com/in/dbalodia. I'm also on GitHub (db-sc), X (@dbalodia), YouTube (@dbalodia), Medium and Quora."),
+    ("Playground", "play/", "playground interactive demo simulator quiz try play kafka rabbitmq rag fine-tune fine-tuning decide",
+     "The playground has two small interactive demos that run in your browser: a Kafka vs RabbitMQ simulator where you produce messages, add consumers and replay a log, and a RAG or fine-tune quiz that recommends an approach for your use case and explains why."),
     ("Writing", "blog/", "blog writing posts articles reels linkedin",
      "I post short reels and articles on AI and architecture, explained simply: RAG vs fine-tuning, what MCP does, mistakes teams make with AI agents, Kafka vs RabbitMQ, boring architecture, deleting code and starting with a modular monolith."),
 ]
@@ -365,6 +413,8 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(render_post(p, prev, nxt), encoding="utf-8", newline="\n")
     (ROOT / "blog" / "index.html").write_text(render_index(posts), encoding="utf-8", newline="\n")
+    (ROOT / "play").mkdir(exist_ok=True)
+    (ROOT / "play" / "index.html").write_text(render_play(), encoding="utf-8", newline="\n")
     (ROOT / "feed.xml").write_text(render_feed(posts), encoding="utf-8", newline="\n")
     (ROOT / "sitemap.xml").write_text(render_sitemap(posts), encoding="utf-8", newline="\n")
     (ROOT / "assets" / "knowledge.json").write_text(

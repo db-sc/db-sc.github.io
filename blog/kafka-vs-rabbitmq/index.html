@@ -18,7 +18,7 @@
 <link rel="alternate" type="application/rss+xml" title="Dheeraj Balodia: writing" href="https://db-sc.github.io/feed.xml">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/styles.css?v=9">
+<link rel="stylesheet" href="../../assets/styles.css?v=10">
 <meta property="article:published_time" content="2026-12-12">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Kafka or RabbitMQ? The difference in plain words", "description": "Kafka is a log that keeps events for many readers. RabbitMQ is a queue that hands each job to one worker. How to choose between them, and the mistakes to avoid.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "mainEntityOfPage": "https://db-sc.github.io/blog/kafka-vs-rabbitmq/", "url": "https://db-sc.github.io/blog/kafka-vs-rabbitmq/", "wordCount": 638, "keywords": "Kafka, RabbitMQ, System Design", "inLanguage": "en", "author": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/", "sameAs": ["https://www.linkedin.com/in/dbalodia", "https://github.com/db-sc", "https://x.com/dbalodia", "https://www.youtube.com/@dbalodia", "https://medium.com/@dbroxx", "https://www.quora.com/profile/Dheeraj-Balodia"]}, "publisher": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/"}, "image": "https://db-sc.github.io/assets/img/kafka-vs-rabbitmq.webp"}</script>
 </head>
@@ -68,6 +68,7 @@
 <ul><li>Kafka keeps events. Many readers, each with its own position, can replay history.</li><li>RabbitMQ delivers tasks. One worker handles each message, then it is gone.</li><li>Need replay? Kafka. Need work done once? RabbitMQ.</li></ul>
 <p>Which one does your team run, and would you pick it again?</p>
   </div>
+  <div class="play-embed" id="kafka"><p class="eyebrow mono">// playground</p><h2>Try it: Kafka vs RabbitMQ</h2><p class="play-caption">Produce a few messages, add a consumer, then hit Replay. Switch to the queue to see why a job runs once and is gone.</p><div data-play="kafka"><noscript>This interactive demo needs JavaScript.</noscript></div><p class="mono" style="font-size:13px;margin-top:12px"><a class="inline-link" href="../../play/">More in the playground →</a></p></div>
   <aside class="article-cta">
     <p>I write one idea like this every few days on LinkedIn, usually with a 30-second reel.</p>
     <a class="btn btn--primary" href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener">Follow on LinkedIn</a>
@@ -81,6 +82,6 @@
   <ul class="social social--foot" aria-label="Elsewhere"><li><a href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener me">LinkedIn</a></li><li><a href="https://github.com/db-sc" target="_blank" rel="noopener me">GitHub</a></li><li><a href="https://x.com/dbalodia" target="_blank" rel="noopener me">X</a></li><li><a href="https://www.youtube.com/@dbalodia" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://medium.com/@dbroxx" target="_blank" rel="noopener me">Medium</a></li><li><a href="https://www.quora.com/profile/Dheeraj-Balodia" target="_blank" rel="noopener me">Quora</a></li></ul>
   <a href="../../feed.xml">RSS</a>
 </footer>
-<script src="../../assets/sub.js?v=9" defer></script>
+<script src="../../assets/sub.js?v=10" defer></script><script src="../../assets/play.js?v=10" defer></script>
 </body>
 </html>
