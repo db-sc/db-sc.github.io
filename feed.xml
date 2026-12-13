@@ -55,5 +55,12 @@
     <pubDate>Sat, 12 Dec 2026 08:00:00 +0000</pubDate>
     <description>Every line you ship has to be read, tested and maintained for years. Where dead code hides, why teams avoid deleting it and how to remove it safely.</description>
   </item>
+  <item>
+    <title>3 AI models in 4 days, and the number that actually matters</title>
+    <link>https://db-sc.github.io/blog/ai-models-dec/</link>
+    <guid isPermaLink="true">https://db-sc.github.io/blog/ai-models-dec/</guid>
+    <pubDate>Sat, 12 Dec 2026 08:00:00 +0000</pubDate>
+    <description>Amazon Ergo, MiniMax M4 and Qwen4 all launched in the first week of December 2026. Why active parameters, price and open weights tell a builder more than the headline size.</description>
+  </item>
 </channel>
 </rss>

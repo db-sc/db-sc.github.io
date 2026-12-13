@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 AI models in 4 days, and the number that actually matters · Dheeraj Balodia</title>
+<meta name="description" content="Amazon Ergo, MiniMax M4 and Qwen4 all launched in the first week of December 2026. Why active parameters, price and open weights tell a builder more than the headline size.">
+<link rel="canonical" href="https://db-sc.github.io/blog/ai-models-dec/">
+<meta name="theme-color" content="#05060f">
+<meta name="author" content="Dheeraj Balodia">
+<meta property="og:type" content="article">
+<meta property="og:title" content="3 AI models in 4 days, and the number that actually matters · Dheeraj Balodia">
+<meta property="og:description" content="Amazon Ergo, MiniMax M4 and Qwen4 all launched in the first week of December 2026. Why active parameters, price and open weights tell a builder more than the headline size.">
+<meta property="og:url" content="https://db-sc.github.io/blog/ai-models-dec/">
+<meta property="og:image" content="https://db-sc.github.io/assets/img/ai-models-dec.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@dbalodia">
+<link rel="alternate" type="application/rss+xml" title="Dheeraj Balodia: writing" href="https://db-sc.github.io/feed.xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/styles.css?v=11">
+<meta property="article:published_time" content="2026-12-12">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "3 AI models in 4 days, and the number that actually matters", "description": "Amazon Ergo, MiniMax M4 and Qwen4 all launched in the first week of December 2026. Why active parameters, price and open weights tell a builder more than the headline size.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "mainEntityOfPage": "https://db-sc.github.io/blog/ai-models-dec/", "url": "https://db-sc.github.io/blog/ai-models-dec/", "wordCount": 558, "keywords": "AI, LLM, Open Source", "inLanguage": "en", "author": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/", "sameAs": ["https://www.linkedin.com/in/dbalodia", "https://github.com/db-sc", "https://x.com/dbalodia", "https://www.youtube.com/@dbalodia", "https://medium.com/@dbroxx", "https://dev.to/dbalodia", "https://hashnode.com/@dbalodia", "https://www.quora.com/profile/Dheeraj-Balodia"]}, "publisher": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/"}, "image": "https://db-sc.github.io/assets/img/ai-models-dec.webp"}</script>
+</head>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<div class="starbg" aria-hidden="true"></div>
+<header class="nav">
+  <a href="../../" class="brand" aria-label="Dheeraj Balodia, home"><span class="brand-mark">DB</span><span class="brand-name">Dheeraj Balodia</span></a>
+  <nav aria-label="Site">
+    <a href="../../blog/" class="nav-hide-sm">Writing</a>
+    <a href="../../#work" class="nav-hide-sm">Work</a>
+    <a href="../../#hire" class="nav-hire">Hiring? 30-sec view</a>
+  </nav>
+</header>
+<main id="main">
+<article class="article">
+  <header class="article-head">
+    <a class="back mono" href="../">← All writing</a>
+    <h1>3 AI models in 4 days, and the number that actually matters</h1>
+    <p class="article-desc">Amazon Ergo, MiniMax M4 and Qwen4 all launched in the first week of December 2026. Why active parameters, price and open weights tell a builder more than the headline size.</p>
+    <p class="article-meta mono"><span>Dheeraj Balodia</span><span>12 Dec 2026</span><span>3 min read</span></p>
+    <ul class="tags mono"><li>AI</li><li>LLM</li><li>Open Source</li></ul>
+  </header>
+  <figure class="article-reel"><div class="reel-box"><video class="js-reel" src="../../assets/reels/ai-models-dec.mp4" poster="../../assets/img/ai-models-dec.webp" muted playsinline loop preload="none" width="540" height="960" aria-label="30-second reel: 3 AI models in 4 days, and the number that actually matters"></video><button type="button" class="reel-sound mono" aria-pressed="false">Tap for sound</button></div><figcaption class="mono">The 30-second version</figcaption></figure>
+  <div class="prose">
+<p>Three big model launches landed in the first four days of December. When that happens my feed fills up with one number: total parameters. I think that's the least useful number on the page, so here is how I read these launches when I'm deciding whether to build on one.</p>
+<h2 id="what-launched">What launched</h2>
+<ul><li><strong>Amazon Ergo (1 Dec):</strong> 1.1 trillion parameters, but only about 55 billion active per token. A 1 million token context, and open weights under Amazon's own licence. On Bedrock it costs $1 per million input tokens and $3 per million output tokens. It is aimed at coding and long-running agent work.</li><li><strong>MiniMax M4 (3 Dec):</strong> 2.74 trillion parameters in total, 66 billion active. Text, image and video in one model, at $0.80 input and $3.10 output per million tokens. The weights are not out yet.</li><li><strong>Qwen4-35B-A3B (4 Dec):</strong> 35 billion parameters in total, just 3 billion active, with image and video input and Apache 2.0 open weights.</li></ul>
+<h2 id="why-the-headline-size-misleads">Why the headline size misleads</h2>
+<p>All three are mixture-of-experts models. For each token only a slice of the network does the work, the "active" parameters. That slice is what drives latency and serving cost, which is why a 1.1T model can be priced like a much smaller one. When I compare models now I look at active parameters first and total size almost never.</p>
+<h2 id="the-three-numbers-i-actually-check">The three numbers I actually check</h2>
+<p><strong>1. Active parameters.</strong> This tells me roughly how heavy the model is to run per token. Qwen4 with 3B active is in a different class from the others: small enough to think about running close to the data, which matters a lot in regulated places like finance.</p>
+<p><strong>2. Price per million tokens, input and output.</strong> Agent workloads are output heavy and run many steps. Do the math per task, not per token. A model that is cheaper per token but needs twice the steps isn't cheaper.</p>
+<p><strong>3. Can you own the weights?</strong> Ergo and Qwen4 have open weights, MiniMax M4 doesn't yet. Open weights mean you can run the model inside your own cloud account, keep data in your own boundary and pin a version that won't change under you. Read the licence though. Apache 2.0 and a vendor's own licence are not the same thing.</p>
+<h2 id="what-i-would-do-with-this-week-s-news">What I would do with this week's news</h2>
+<p>Pick one real task from your own system, something with a clear right answer. Run it through the model you use today and one of the new ones. Measure quality, latency and cost per finished task. Benchmarks move every week, your workload doesn't, so let your own eval make the call.</p>
+<p>And don't switch just because a chart went up. Switching models has a cost too: prompts drift, tool calls behave differently, and your evals need re-running.</p>
+<h2 id="sources">Sources</h2>
+<p>The facts above come from the launch announcements and coverage, including <a href="https://venturebeat.com/ai/amazon-debuts-open-weights-ai-model-ergo-running-at-up-to-2-200-tokens-per-second-on-its-trainium-chips" target="_blank" rel="noopener">VentureBeat on Amazon Ergo</a>.</p>
+<p>This started as a <a href="https://www.linkedin.com/feed/update/urn:li:activity:7537788414406897664/" target="_blank" rel="noopener">LinkedIn post</a> with a short reel in my own voice. Which of the three are you trying first, and for what?</p>
+  </div>
+  
+  <aside class="article-cta">
+    <p>I write one idea like this every few days on LinkedIn, usually with a 30-second reel.</p>
+    <a class="btn btn--primary" href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener">Follow on LinkedIn</a>
+    <a class="btn" href="../../#ask">Ask me about it</a>
+  </aside>
+  <nav class="article-nav" aria-label="More posts"><a href="../delete-code/" rel="prev"><span class="mono">← Previous</span>Good engineers write code. Great architects delete it.</a><span></span></nav>
+</article>
+</main>
+<footer class="footer mono">
+  <span>© 2026 Dheeraj Balodia</span>
+  <ul class="social social--foot" aria-label="Elsewhere"><li><a href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener me">LinkedIn</a></li><li><a href="https://github.com/db-sc" target="_blank" rel="noopener me">GitHub</a></li><li><a href="https://x.com/dbalodia" target="_blank" rel="noopener me">X</a></li><li><a href="https://www.youtube.com/@dbalodia" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://medium.com/@dbroxx" target="_blank" rel="noopener me">Medium</a></li><li><a href="https://dev.to/dbalodia" target="_blank" rel="noopener me">DEV</a></li><li><a href="https://hashnode.com/@dbalodia" target="_blank" rel="noopener me">Hashnode</a></li><li><a href="https://www.quora.com/profile/Dheeraj-Balodia" target="_blank" rel="noopener me">Quora</a></li></ul>
+  <a href="../../feed.xml">RSS</a>
+</footer>
+<script src="../../assets/sub.js?v=11" defer></script>
+</body>
+</html>
