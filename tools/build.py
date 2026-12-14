@@ -13,6 +13,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://db-sc.github.io"
 PUBLISHED = "2026-12-12"
+
+
+def _human(d):
+    import datetime
+    return datetime.date.fromisoformat(d).strftime("%d %b %Y").lstrip("0")
+
+
+def _rfc(d):
+    import datetime
+    return datetime.date.fromisoformat(d).strftime("%a, %d %b %Y 08:00:00 +0000")
 AUTHOR = "Dheeraj Balodia"
 V = "11"  # asset cache-buster, keep in step with index.html
 
@@ -215,7 +225,7 @@ def render_post(p, prev, nxt):
     ld = {
         "@context": "https://schema.org", "@type": "BlogPosting",
         "headline": p["title"], "description": p["description"],
-        "datePublished": PUBLISHED, "dateModified": PUBLISHED,
+        "datePublished": p.get("date", PUBLISHED), "dateModified": p.get("date", PUBLISHED),
         "mainEntityOfPage": p["url"], "url": p["url"], "wordCount": p["words"],
         "keywords": ", ".join(p["tags"]), "inLanguage": "en",
         "author": {"@type": "Person", "name": AUTHOR, "url": SITE + "/",
@@ -229,7 +239,7 @@ def render_post(p, prev, nxt):
     <a class="back mono" href="../">← All writing</a>
     <h1>{html.escape(p["title"])}</h1>
     <p class="article-desc">{html.escape(p["description"])}</p>
-    <p class="article-meta mono"><span>{AUTHOR}</span><span>12 Dec 2026</span><span>{p["minutes"]} min read</span></p>
+    <p class="article-meta mono"><span>{AUTHOR}</span><span>{_human(p.get("date", PUBLISHED))}</span><span>{p["minutes"]} min read</span></p>
     <ul class="tags mono">{tags}</ul>
   </header>
   {media(p, pre)}
@@ -333,7 +343,7 @@ def render_feed(posts):
     <title>{html.escape(p['title'])}</title>
     <link>{p['url']}</link>
     <guid isPermaLink="true">{p['url']}</guid>
-    <pubDate>Sat, 12 Dec 2026 08:00:00 +0000</pubDate>
+    <pubDate>{_rfc(p.get("date", PUBLISHED))}</pubDate>
     <description>{html.escape(p['description'])}</description>
   </item>""" for p in posts)
     return f"""<?xml version="1.0" encoding="UTF-8"?>

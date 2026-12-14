@@ -6,6 +6,7 @@ short: Persistent mode turns a chat into a job. Design it like one.
 tags: AI, LLM, AI Agents
 art: grid
 artText: GPT-6.3 Astra|what changes for builders
+date: 2026-12-14
 ---
 OpenAI shipped GPT-6.3 Astra on Friday, 11 December. Most of the launch coverage led with benchmarks. The feature that caught my eye was a different one, because it changes how you have to design the system around the model.
 
