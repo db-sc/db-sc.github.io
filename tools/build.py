@@ -256,7 +256,7 @@ def render_post(p, prev, nxt):
 </article>"""
     return page(f"{p['title']} · {AUTHOR}", p["description"], p["url"], body, 2,
                 og_type="article", og_image=img, jsonld=ld,
-                extra_head=f'<meta property="article:published_time" content="{PUBLISHED}">\n', play=bool(p.get("play")))
+                extra_head=f'<meta property="article:published_time" content="{p.get('date', PUBLISHED)}">\n', play=bool(p.get("play")))
 
 
 def play_js(pre):
