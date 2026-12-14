@@ -62,5 +62,12 @@
     <pubDate>Sat, 12 Dec 2026 08:00:00 +0000</pubDate>
     <description>Amazon Ergo, MiniMax M4 and Qwen4 all launched in the first week of December 2026. Why active parameters, price and open weights tell a builder more than the headline size.</description>
   </item>
+  <item>
+    <title>GPT-6.3 Astra and the day a chat became a job</title>
+    <link>https://db-sc.github.io/blog/gpt-6-3-astra/</link>
+    <guid isPermaLink="true">https://db-sc.github.io/blog/gpt-6-3-astra/</guid>
+    <pubDate>Sat, 12 Dec 2026 08:00:00 +0000</pubDate>
+    <description>OpenAI&#x27;s GPT-6.3 Astra adds a Persistent mode that keeps one task running for hours. What that changes for anyone building agents: checkpoints, inspectable state, cost budgets and evals.</description>
+  </item>
 </channel>
 </rss>
