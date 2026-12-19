@@ -66,3 +66,5 @@ The order still matters. Get retrieval and evaluation right first, then fine-tun
 If you want to try the retrieval side yourself, I put a tiny harness on GitHub that compares chunking and retrieval settings with recall@k and MRR: [rag-eval-harness](https://github.com/db-sc/rag-eval-harness).
 
 Which one did your team reach for first, and would you make the same call again?
+
+This started as a [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7539238007351033856/), and there is a 26-second version on [YouTube](https://youtube.com/shorts/oz2UUqmrlbY) too.
