@@ -54,6 +54,6 @@ The biggest change is cultural. If a team only counts features shipped, deletion
 
 Fewer lines mean fewer moving parts and less for the next person to learn. The systems that age well are usually not the ones that grew the most. They are the ones where somebody kept removing what was no longer needed.
 
-Deleting code isn't cleanup for when there is spare time. Its real engineering work, and it deserves to be planned and recognised like any other.
+Deleting code isn't cleanup for when there is spare time. It's real engineering work, and it deserves to be planned and recognised like any other.
 
 When did you last delete more code than you wrote in a week?
