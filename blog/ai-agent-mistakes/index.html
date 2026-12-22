@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/styles.css?v=11">
 <meta property="article:published_time" content="2026-12-12">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "5 mistakes teams make with AI agents", "description": "Autonomy before guardrails, no tool-call logs, trusting benchmarks, one giant prompt and ignoring cost per task. What goes wrong with AI agents and what to do instead.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "mainEntityOfPage": "https://db-sc.github.io/blog/ai-agent-mistakes/", "url": "https://db-sc.github.io/blog/ai-agent-mistakes/", "wordCount": 672, "keywords": "AI Agents, LLM, Software Engineering", "inLanguage": "en", "author": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/", "sameAs": ["https://www.linkedin.com/in/dbalodia", "https://github.com/db-sc", "https://x.com/dbalodia", "https://www.youtube.com/@dbalodia", "https://medium.com/@dbroxx", "https://dev.to/dbalodia", "https://hashnode.com/@dbalodia", "https://www.quora.com/profile/Dheeraj-Balodia"]}, "publisher": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/"}, "image": "https://db-sc.github.io/assets/img/agent-mistakes.webp"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "5 mistakes teams make with AI agents", "description": "Autonomy before guardrails, no tool-call logs, trusting benchmarks, one giant prompt and ignoring cost per task. What goes wrong with AI agents and what to do instead.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "mainEntityOfPage": "https://db-sc.github.io/blog/ai-agent-mistakes/", "url": "https://db-sc.github.io/blog/ai-agent-mistakes/", "wordCount": 688, "keywords": "AI Agents, LLM, Software Engineering", "inLanguage": "en", "author": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/", "sameAs": ["https://www.linkedin.com/in/dbalodia", "https://github.com/db-sc", "https://x.com/dbalodia", "https://www.youtube.com/@dbalodia", "https://medium.com/@dbroxx", "https://dev.to/dbalodia", "https://hashnode.com/@dbalodia", "https://www.quora.com/profile/Dheeraj-Balodia"]}, "publisher": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/"}, "image": "https://db-sc.github.io/assets/img/agent-mistakes.webp"}</script>
 </head>
 <body class="sub">
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +59,7 @@
 <p>Agents tend to grow a single prompt that does everything: the persona, ten rules, three output formats and edge cases added after each incident. After a few months nobody knows which line does what, and every fix breaks something else.</p>
 <p>Break the work into smaller steps with clear inputs and outputs. One step classifies the request, one retrieves context, one acts. Keep prompts in version control like code, review changes and test them against your eval set. Smaller pieces are easier to reason about, and easier to swap when a better model comes along.</p>
 <h2 id="5-ignoring-the-cost-per-task">5. Ignoring the cost per task</h2>
-<p>Token prices look tiny, so cost gets ignored untill the monthly bill arrives. Agents loop, retry and call tools, and a single task can quietly turn into dozens of model calls.</p>
+<p>Token prices look tiny, so cost gets ignored until the monthly bill arrives. Agents loop, retry and call tools, and a single task can quietly turn into dozens of model calls.</p>
 <p>Measure cost per completed task from day one, not cost per call. Set a budget per run and stop when it's exceeded. Use smaller models for simple steps like routing or extraction, and save the bigger model for the hard reasoning. Cache what you can. Often the cheapest improvement is simply fewer steps.</p>
 <h2 id="treat-an-agent-like-a-new-hire">Treat an agent like a new hire</h2>
 <p>The idea that ties all five together is a new hire. You wouldn't give someone admin access on their first day. You'd give them a narrow job, check their work, keep a record of what they did and widen their responsibility as they earn trust.</p>
@@ -67,6 +67,7 @@
 <ul><li>Small permissions first.</li><li>Every action recorded.</li><li>Judged on your real work, not on someone else's test.</li><li>Clear, reviewable instructions.</li><li>A budget they have to respect.</li></ul>
 <p>None of this is glamorous. It is what separates an agent that impresses in a demo from one a team actually relies on.</p>
 <p>Which of these has bitten your team so far?</p>
+<p>This started as a <a href="https://www.linkedin.com/feed/update/urn:li:activity:7541049924281409536/" target="_blank" rel="noopener">LinkedIn post</a>.</p>
   </div>
   
   <aside class="article-cta">

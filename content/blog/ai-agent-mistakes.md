@@ -36,7 +36,7 @@ Break the work into smaller steps with clear inputs and outputs. One step classi
 
 ## 5. Ignoring the cost per task
 
-Token prices look tiny, so cost gets ignored untill the monthly bill arrives. Agents loop, retry and call tools, and a single task can quietly turn into dozens of model calls.
+Token prices look tiny, so cost gets ignored until the monthly bill arrives. Agents loop, retry and call tools, and a single task can quietly turn into dozens of model calls.
 
 Measure cost per completed task from day one, not cost per call. Set a budget per run and stop when it's exceeded. Use smaller models for simple steps like routing or extraction, and save the bigger model for the hard reasoning. Cache what you can. Often the cheapest improvement is simply fewer steps.
 
@@ -55,3 +55,5 @@ Agents deserve the same treatment:
 None of this is glamorous. It is what separates an agent that impresses in a demo from one a team actually relies on.
 
 Which of these has bitten your team so far?
+
+This started as a [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7541049924281409536/).
