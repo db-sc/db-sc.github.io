@@ -69,5 +69,12 @@
     <pubDate>Mon, 14 Dec 2026 08:00:00 +0000</pubDate>
     <description>OpenAI&#x27;s GPT-6.3 Astra adds a Persistent mode that keeps one task running for hours. What that changes for anyone building agents: checkpoints, inspectable state, cost budgets and evals.</description>
   </item>
+  <item>
+    <title>Two bank cyber incidents, one lesson about the bad day</title>
+    <link>https://db-sc.github.io/blog/bank-attacks-dec/</link>
+    <guid isPermaLink="true">https://db-sc.github.io/blog/bank-attacks-dec/</guid>
+    <pubDate>Sat, 26 Dec 2026 08:00:00 +0000</pubDate>
+    <description>In December 2026 a US bank and an Indian bank both reported cyber incidents. What is confirmed, what is not, and three design choices that keep a bad day small.</description>
+  </item>
 </channel>
 </rss>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two bank cyber incidents, one lesson about the bad day · Dheeraj Balodia</title>
+<meta name="description" content="In December 2026 a US bank and an Indian bank both reported cyber incidents. What is confirmed, what is not, and three design choices that keep a bad day small.">
+<link rel="canonical" href="https://db-sc.github.io/blog/bank-attacks-dec/">
+<meta name="theme-color" content="#05060f">
+<meta name="author" content="Dheeraj Balodia">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Two bank cyber incidents, one lesson about the bad day · Dheeraj Balodia">
+<meta property="og:description" content="In December 2026 a US bank and an Indian bank both reported cyber incidents. What is confirmed, what is not, and three design choices that keep a bad day small.">
+<meta property="og:url" content="https://db-sc.github.io/blog/bank-attacks-dec/">
+<meta property="og:image" content="https://db-sc.github.io/assets/img/bank-attacks.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@dbalodia">
+<link rel="alternate" type="application/rss+xml" title="Dheeraj Balodia: writing" href="https://db-sc.github.io/feed.xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/styles.css?v=11">
+<meta property="article:published_time" content="2026-12-26">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Two bank cyber incidents, one lesson about the bad day", "description": "In December 2026 a US bank and an Indian bank both reported cyber incidents. What is confirmed, what is not, and three design choices that keep a bad day small.", "datePublished": "2026-12-26", "dateModified": "2026-12-26", "mainEntityOfPage": "https://db-sc.github.io/blog/bank-attacks-dec/", "url": "https://db-sc.github.io/blog/bank-attacks-dec/", "wordCount": 578, "keywords": "Cyber Security, System Design, FinTech", "inLanguage": "en", "author": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/", "sameAs": ["https://www.linkedin.com/in/dbalodia", "https://github.com/db-sc", "https://x.com/dbalodia", "https://www.youtube.com/@dbalodia", "https://medium.com/@dbroxx", "https://dev.to/dbalodia", "https://hashnode.com/@dbalodia", "https://www.quora.com/profile/Dheeraj-Balodia"]}, "publisher": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/"}, "image": "https://db-sc.github.io/assets/img/bank-attacks.webp"}</script>
+</head>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<div class="starbg" aria-hidden="true"></div>
+<header class="nav">
+  <a href="../../" class="brand" aria-label="Dheeraj Balodia, home"><span class="brand-mark">DB</span><span class="brand-name">Dheeraj Balodia</span></a>
+  <nav aria-label="Site">
+    <a href="../../blog/" class="nav-hide-sm">Writing</a>
+    <a href="../../#work" class="nav-hide-sm">Work</a>
+    <a href="../../#hire" class="nav-hire">Hiring? 30-sec view</a>
+  </nav>
+</header>
+<main id="main">
+<article class="article">
+  <header class="article-head">
+    <a class="back mono" href="../">← All writing</a>
+    <h1>Two bank cyber incidents, one lesson about the bad day</h1>
+    <p class="article-desc">In December 2026 a US bank and an Indian bank both reported cyber incidents. What is confirmed, what is not, and three design choices that keep a bad day small.</p>
+    <p class="article-meta mono"><span>Dheeraj Balodia</span><span>26 Dec 2026</span><span>3 min read</span></p>
+    <ul class="tags mono"><li>Cyber Security</li><li>System Design</li><li>FinTech</li></ul>
+  </header>
+  <figure class="article-reel"><div class="reel-box"><video class="js-reel" src="../../assets/reels/bank-attacks.mp4" poster="../../assets/img/bank-attacks.webp" muted playsinline loop preload="none" width="540" height="960" aria-label="1-minute reel: Two bank cyber incidents, one lesson about the bad day"></video><button type="button" class="reel-sound mono" aria-pressed="false">Tap for sound</button></div><figcaption class="mono">The 1-minute version</figcaption></figure>
+  <div class="prose">
+<p>This month, banks in the US and India both reported cyber incidents. The headlines were loud, so I went looking for what is actually confirmed. Here is the calm version, and what I'd take from it as an architect.</p>
+<h2 id="what-happened-in-the-us">What happened in the US</h2>
+<p>International Bancshares described its incident in an <a href="https://www.sec.gov/Archives/edgar/data/315709/000110465926135614/iboc-20261202x8k.htm" target="_blank" rel="noopener">SEC filing</a> dated 2 December. Someone used social engineering on an employee and got into an offsite cloud account. Customer data was copied out, including names, account numbers and social security numbers. The attacker then demanded money for not publishing it.</p>
+<p>The bank says no customer funds were accessed, and its core systems were not affected. The filing doesn't say whether anything was paid.</p>
+<p>One detail in the filing is easy to miss: the bank said there was no active use of that cloud account. It was still there, and it still had customer data in it.</p>
+<h2 id="what-happened-in-india">What happened in India</h2>
+<p>Bank of Maharashtra told the stock exchanges on 19 December that it had a cyber security incident, with no material impact on its operations. <a href="https://dailypioneer.com/business/bank-of-maharashtra-cyber-fraud-rbi-steps-up-alert-asks-banks-to-fix-software-vulnerabilities" target="_blank" rel="noopener">Press reports</a>, citing a preliminary police investigation, put the alleged fraud at around 92 crore rupees.</p>
+<p>That number comes from the police side, not from the bank, and the investigation is still open. So I won't guess at the cause.</p>
+<h2 id="what-stays-with-me">What stays with me</h2>
+<p>These are two separate incidents, and nothing I read links them. But the US case has a lesson that applies to almost any system. Nobody broke the encryption. They went through a person.</p>
+<p>You can train people, and you should. Still, in a big enough company someone will be fooled one day. A good design accepts that and asks a different question: when it happens, how far can it spread?</p>
+<h2 id="three-ways-to-make-the-bad-day-smaller">Three ways to make the bad day smaller</h2>
+<p><strong>Limit what any single login can reach.</strong> Give each account only what its job needs, and remove access when the job changes. Look hard at old storage too. If nobody uses an account but it still holds customer data, it is all risk and no value. Delete the data or lock it away.</p>
+<p><strong>Ask for a second check on anything unusual.</strong> A big transfer, a new payee followed by a large payment, a bulk download at an odd hour. These should need a second person or a second channel, so one stolen login is not enough on its own.</p>
+<p><strong>Keep backups offline, and practise.</strong> A backup that the same login can delete is not much of a backup. And a recovery plan nobody has tried is only a document. Pick a quiet day, pretend a system is gone, and time how long it takes to bring it back.</p>
+<h2 id="a-small-exercise-for-this-week">A small exercise for this week</h2>
+<p>Pick one normal employee account in your system. Write down everything it could read, change or export if a stranger had it for an hour. I'd expect most teams to be surprised by at least one line on that list. That line is where I'd start.</p>
+<p>You can't stop every attack. You can make it smaller.</p>
+<p>This started as a <a href="https://www.linkedin.com/feed/update/urn:li:activity:7542499474561187840/" target="_blank" rel="noopener">LinkedIn post</a> with a one-minute reel. Which of these three is hardest to get right where you work?</p>
+  </div>
+  
+  <aside class="article-cta">
+    <p>I write one idea like this every few days on LinkedIn, usually with a 30-second reel.</p>
+    <a class="btn btn--primary" href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener">Follow on LinkedIn</a>
+    <a class="btn" href="../../#ask">Ask me about it</a>
+  </aside>
+  <nav class="article-nav" aria-label="More posts"><a href="../gpt-6-3-astra/" rel="prev"><span class="mono">← Previous</span>GPT-6.3 Astra and the day a chat became a job</a><span></span></nav>
+</article>
+</main>
+<footer class="footer mono">
+  <span>© 2026 Dheeraj Balodia</span>
+  <ul class="social social--foot" aria-label="Elsewhere"><li><a href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener me">LinkedIn</a></li><li><a href="https://github.com/db-sc" target="_blank" rel="noopener me">GitHub</a></li><li><a href="https://x.com/dbalodia" target="_blank" rel="noopener me">X</a></li><li><a href="https://www.youtube.com/@dbalodia" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://medium.com/@dbroxx" target="_blank" rel="noopener me">Medium</a></li><li><a href="https://dev.to/dbalodia" target="_blank" rel="noopener me">DEV</a></li><li><a href="https://hashnode.com/@dbalodia" target="_blank" rel="noopener me">Hashnode</a></li><li><a href="https://www.quora.com/profile/Dheeraj-Balodia" target="_blank" rel="noopener me">Quora</a></li></ul>
+  <a href="../../feed.xml">RSS</a>
+</footer>
+<script src="../../assets/sub.js?v=11" defer></script>
+</body>
+</html>

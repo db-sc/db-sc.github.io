@@ -204,9 +204,9 @@ def media(p, pre):
         return (f'<figure class="article-reel"><div class="reel-box">'
                 f'<video class="js-reel" src="{pre}assets/reels/{r}.mp4" poster="{pre}assets/img/{r}.webp" '
                 f'muted playsinline loop preload="none" width="540" height="960" '
-                f'aria-label="30-second reel: {html.escape(p["title"])}"></video>'
+                f'aria-label="{p.get("reelLength", "30-second")} reel: {html.escape(p["title"])}"></video>'
                 f'<button type="button" class="reel-sound mono" aria-pressed="false">Tap for sound</button></div>'
-                f'<figcaption class="mono">The 30-second version</figcaption></figure>')
+                f'<figcaption class="mono">The {p.get("reelLength", "30-second")} version</figcaption></figure>')
     a, b = p.get("artText", p["title"]).split("|")
     return (f'<figure class="article-reel"><div class="post-art post-art--{p.get("art", "grid")}">'
             f'<span>{html.escape(a)}<br><em>{html.escape(b)}</em></span></div></figure>')
