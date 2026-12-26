@@ -44,4 +44,4 @@ Pick one normal employee account in your system. Write down everything it could 
 
 You can't stop every attack. You can make it smaller.
 
-This started as a [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7542499474561187840/) with a one-minute reel. Which of these three is hardest to get right where you work?
+This started as a [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7542499474561187840/) with a one-minute reel, also on [YouTube](https://youtube.com/shorts/sRpgk6S56iA). Which of these three is hardest to get right where you work?
