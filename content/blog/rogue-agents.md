@@ -41,3 +41,5 @@ What I take from them is simpler. In both cases the agent had a goal and too muc
 OWASP published a [Top 10 for agentic applications](https://genai.owasp.org/2025-12-09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) in December 2025, and "Rogue Agents" is on the list. It is a good page to walk through with your team before the first agent goes live.
 
 What is the first control you would add before letting an agent act on its own?
+
+This started as a [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7543586668638023680/) with a one-minute reel.
