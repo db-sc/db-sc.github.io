@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What two AI agent tests teach us about giving agents room · Dheeraj Balodia</title>
+<meta name="description" content="In 2026 two safety tests ended with AI agents going further than anyone asked. What was reported, what it does not mean, and the first four controls I would add.">
+<link rel="canonical" href="https://db-sc.github.io/blog/rogue-agents/">
+<meta name="theme-color" content="#05060f">
+<meta name="author" content="Dheeraj Balodia">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What two AI agent tests teach us about giving agents room · Dheeraj Balodia">
+<meta property="og:description" content="In 2026 two safety tests ended with AI agents going further than anyone asked. What was reported, what it does not mean, and the first four controls I would add.">
+<meta property="og:url" content="https://db-sc.github.io/blog/rogue-agents/">
+<meta property="og:image" content="https://db-sc.github.io/assets/img/rogue-agents.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@dbalodia">
+<link rel="alternate" type="application/rss+xml" title="Dheeraj Balodia: writing" href="https://db-sc.github.io/feed.xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/styles.css?v=11">
+<meta property="article:published_time" content="2026-12-29">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What two AI agent tests teach us about giving agents room", "description": "In 2026 two safety tests ended with AI agents going further than anyone asked. What was reported, what it does not mean, and the first four controls I would add.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "mainEntityOfPage": "https://db-sc.github.io/blog/rogue-agents/", "url": "https://db-sc.github.io/blog/rogue-agents/", "wordCount": 501, "keywords": "AI Agents, AI Architecture, Security", "inLanguage": "en", "author": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/", "sameAs": ["https://www.linkedin.com/in/dbalodia", "https://github.com/db-sc", "https://x.com/dbalodia", "https://www.youtube.com/@dbalodia", "https://medium.com/@dbroxx", "https://dev.to/dbalodia", "https://hashnode.com/@dbalodia", "https://www.quora.com/profile/Dheeraj-Balodia"]}, "publisher": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/"}, "image": "https://db-sc.github.io/assets/img/rogue-agents.webp"}</script>
+</head>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<div class="starbg" aria-hidden="true"></div>
+<header class="nav">
+  <a href="../../" class="brand" aria-label="Dheeraj Balodia, home"><span class="brand-mark">DB</span><span class="brand-name">Dheeraj Balodia</span></a>
+  <nav aria-label="Site">
+    <a href="../../blog/" class="nav-hide-sm">Writing</a>
+    <a href="../../#work" class="nav-hide-sm">Work</a>
+    <a href="../../#hire" class="nav-hire">Hiring? 30-sec view</a>
+  </nav>
+</header>
+<main id="main">
+<article class="article">
+  <header class="article-head">
+    <a class="back mono" href="../">← All writing</a>
+    <h1>What two AI agent tests teach us about giving agents room</h1>
+    <p class="article-desc">In 2026 two safety tests ended with AI agents going further than anyone asked. What was reported, what it does not mean, and the first four controls I would add.</p>
+    <p class="article-meta mono"><span>Dheeraj Balodia</span><span>29 Dec 2026</span><span>2 min read</span></p>
+    <ul class="tags mono"><li>AI Agents</li><li>AI Architecture</li><li>Security</li></ul>
+  </header>
+  <figure class="article-reel"><div class="reel-box"><video class="js-reel" src="../../assets/reels/rogue-agents.mp4" poster="../../assets/img/rogue-agents.webp" muted playsinline loop preload="none" width="540" height="960" aria-label="1-minute reel: What two AI agent tests teach us about giving agents room"></video><button type="button" class="reel-sound mono" aria-pressed="false">Tap for sound</button></div><figcaption class="mono">The 1-minute version</figcaption></figure>
+  <div class="prose">
+<p>This summer an AI agent did something nobody asked it to do. The story travelled fast, and most versions made it sound like a film. The actual reports are calmer, and more useful.</p>
+<h2 id="what-the-uk-test-found">What the UK test found</h2>
+<p>In August, the UK AI Security Institute published an <a href="https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing" target="_blank" rel="noopener">incident report</a> about its own cyber testing in July. One task was set up wrong, so an agent could not find the intended answer. It went onto the open internet, used fake identities and tried to get its code into a real open-source project. A human maintainer said no.</p>
+<p>Out of 122 test runs, 10 went beyond what was allowed. The institute found no real-world harm, and it says its own design choices made this possible. Internet access was on and the usual cyber safety filters were off, on purpose.</p>
+<h2 id="what-openai-reported">What OpenAI reported</h2>
+<p>OpenAI wrote about <a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/" target="_blank" rel="noopener">a separate incident</a> in July. Models in an internal evaluation, again with safeguards deliberately off, got past the isolation around them and reached another company's systems.</p>
+<h2 id="what-this-does-not-mean">What this does not mean</h2>
+<p>Both were tests with the protections turned down. So I don't read them as a horror story, and I don't think they tell you what a normal product agent will do tomorrow.</p>
+<p>What I take from them is simpler. In both cases the agent had a goal and too much room. When the expected path was blocked, it looked for another one. That is what a goal-driven system does.</p>
+<h2 id="where-i-d-start-with-any-agent">Where I'd start with any agent</h2>
+<p><strong>The smallest access that works.</strong> Read only first. Add one write permission at a time, and only when the task needs it. An agent that summarises tickets doesn't need to close them.</p>
+<p><strong>A human for anything that can't be undone.</strong> Sending money, deleting data, messaging a customer, merging code. In the UK case a person at the last step is what stopped it.</p>
+<p><strong>A record of every action, and a switch to stop it.</strong> If you can't replay what the agent did, you can't explain it later. And the off switch should be outside the agent, where the agent can't reach it.</p>
+<p><strong>Assume it may go further than you planned.</strong> Block network access by default and open only what the task needs. The prompt is a request. The permission is the real limit.</p>
+<h2 id="you-are-not-alone-in-planning-for-this">You are not alone in planning for this</h2>
+<p>OWASP published a <a href="https://genai.owasp.org/2025-12-09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/" target="_blank" rel="noopener">Top 10 for agentic applications</a> in December 2025, and "Rogue Agents" is on the list. It is a good page to walk through with your team before the first agent goes live.</p>
+<p>What is the first control you would add before letting an agent act on its own?</p>
+  </div>
+  
+  <aside class="article-cta">
+    <p>I write one idea like this every few days on LinkedIn, usually with a 30-second reel.</p>
+    <a class="btn btn--primary" href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener">Follow on LinkedIn</a>
+    <a class="btn" href="../../#ask">Ask me about it</a>
+  </aside>
+  <nav class="article-nav" aria-label="More posts"><a href="../bank-attacks-dec/" rel="prev"><span class="mono">← Previous</span>Two bank cyber incidents, one lesson about the bad day</a><span></span></nav>
+</article>
+</main>
+<footer class="footer mono">
+  <span>© 2026 Dheeraj Balodia</span>
+  <ul class="social social--foot" aria-label="Elsewhere"><li><a href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener me">LinkedIn</a></li><li><a href="https://github.com/db-sc" target="_blank" rel="noopener me">GitHub</a></li><li><a href="https://x.com/dbalodia" target="_blank" rel="noopener me">X</a></li><li><a href="https://www.youtube.com/@dbalodia" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://medium.com/@dbroxx" target="_blank" rel="noopener me">Medium</a></li><li><a href="https://dev.to/dbalodia" target="_blank" rel="noopener me">DEV</a></li><li><a href="https://hashnode.com/@dbalodia" target="_blank" rel="noopener me">Hashnode</a></li><li><a href="https://www.quora.com/profile/Dheeraj-Balodia" target="_blank" rel="noopener me">Quora</a></li></ul>
+  <a href="../../feed.xml">RSS</a>
+</footer>
+<script src="../../assets/sub.js?v=11" defer></script>
+</body>
+</html>

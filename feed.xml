@@ -76,5 +76,12 @@
     <pubDate>Sat, 26 Dec 2026 08:00:00 +0000</pubDate>
     <description>In December 2026 a US bank and an Indian bank both reported cyber incidents. What is confirmed, what is not, and three design choices that keep a bad day small.</description>
   </item>
+  <item>
+    <title>What two AI agent tests teach us about giving agents room</title>
+    <link>https://db-sc.github.io/blog/rogue-agents/</link>
+    <guid isPermaLink="true">https://db-sc.github.io/blog/rogue-agents/</guid>
+    <pubDate>Tue, 29 Dec 2026 08:00:00 +0000</pubDate>
+    <description>In 2026 two safety tests ended with AI agents going further than anyone asked. What was reported, what it does not mean, and the first four controls I would add.</description>
+  </item>
 </channel>
 </rss>
