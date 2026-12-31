@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The post-quantum deadline, in plain words · Dheeraj Balodia</title>
+<meta name="description" content="The US has given its agencies dates for post-quantum encryption, and the UK has published a timeline. Why it matters before quantum computers arrive, and what a normal team can do now.">
+<link rel="canonical" href="https://db-sc.github.io/blog/post-quantum-deadline/">
+<meta name="theme-color" content="#05060f">
+<meta name="author" content="Dheeraj Balodia">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The post-quantum deadline, in plain words · Dheeraj Balodia">
+<meta property="og:description" content="The US has given its agencies dates for post-quantum encryption, and the UK has published a timeline. Why it matters before quantum computers arrive, and what a normal team can do now.">
+<meta property="og:url" content="https://db-sc.github.io/blog/post-quantum-deadline/">
+<meta property="og:image" content="https://db-sc.github.io/assets/img/post-quantum.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@dbalodia">
+<link rel="alternate" type="application/rss+xml" title="Dheeraj Balodia: writing" href="https://db-sc.github.io/feed.xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/styles.css?v=11">
+<meta property="article:published_time" content="2026-12-31">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The post-quantum deadline, in plain words", "description": "The US has given its agencies dates for post-quantum encryption, and the UK has published a timeline. Why it matters before quantum computers arrive, and what a normal team can do now.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "mainEntityOfPage": "https://db-sc.github.io/blog/post-quantum-deadline/", "url": "https://db-sc.github.io/blog/post-quantum-deadline/", "wordCount": 448, "keywords": "Post Quantum, Cyber Security, Software Architecture", "inLanguage": "en", "author": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/", "sameAs": ["https://www.linkedin.com/in/dbalodia", "https://github.com/db-sc", "https://x.com/dbalodia", "https://www.youtube.com/@dbalodia", "https://medium.com/@dbroxx", "https://dev.to/dbalodia", "https://hashnode.com/@dbalodia", "https://www.quora.com/profile/Dheeraj-Balodia"]}, "publisher": {"@type": "Person", "name": "Dheeraj Balodia", "url": "https://db-sc.github.io/"}, "image": "https://db-sc.github.io/assets/img/post-quantum.webp"}</script>
+</head>
+<body class="sub">
+<a class="skip" href="#main">Skip to content</a>
+<div class="starbg" aria-hidden="true"></div>
+<header class="nav">
+  <a href="../../" class="brand" aria-label="Dheeraj Balodia, home"><span class="brand-mark">DB</span><span class="brand-name">Dheeraj Balodia</span></a>
+  <nav aria-label="Site">
+    <a href="../../blog/" class="nav-hide-sm">Writing</a>
+    <a href="../../#work" class="nav-hide-sm">Work</a>
+    <a href="../../#hire" class="nav-hire">Hiring? 30-sec view</a>
+  </nav>
+</header>
+<main id="main">
+<article class="article">
+  <header class="article-head">
+    <a class="back mono" href="../">← All writing</a>
+    <h1>The post-quantum deadline, in plain words</h1>
+    <p class="article-desc">The US has given its agencies dates for post-quantum encryption, and the UK has published a timeline. Why it matters before quantum computers arrive, and what a normal team can do now.</p>
+    <p class="article-meta mono"><span>Dheeraj Balodia</span><span>31 Dec 2026</span><span>2 min read</span></p>
+    <ul class="tags mono"><li>Post Quantum</li><li>Cyber Security</li><li>Software Architecture</li></ul>
+  </header>
+  <figure class="article-reel"><div class="reel-box"><video class="js-reel" src="../../assets/reels/post-quantum.mp4" poster="../../assets/img/post-quantum.webp" muted playsinline loop preload="none" width="540" height="960" aria-label="1-minute reel: The post-quantum deadline, in plain words"></video><button type="button" class="reel-sound mono" aria-pressed="false">Tap for sound</button></div><figcaption class="mono">The 1-minute version</figcaption></figure>
+  <div class="prose">
+<p>In June, the White House gave federal agencies a deadline to change how they encrypt data. It sounds like a problem for governments and physicists. Part of it is a very ordinary software problem, and that is the part I want to explain.</p>
+<h2 id="why-change-something-that-works">Why change something that works?</h2>
+<p>Most of the internet is protected by math that normal computers can't solve in any useful time. A big enough quantum computer could solve some of it. Nobody knows when one will exist, and I won't guess.</p>
+<p>The part people miss is that the attacker doesn't have to wait to start. Someone can copy encrypted data today, store it, and decrypt it later. If that data still matters in ten years, it is already at risk.</p>
+<h2 id="what-the-dates-actually-say">What the dates actually say</h2>
+<p>The <a href="https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/" target="_blank" rel="noopener">US executive order</a> tells agencies to move their most sensitive systems to post-quantum key exchange by the end of 2030, and digital signatures by the end of 2031. It binds agencies, not every company.</p>
+<p>The <a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" target="_blank" rel="noopener">UK NCSC timeline</a> asks organisations to have a plan by 2028, move the highest priority systems by 2031, and finish by 2035.</p>
+<h2 id="the-tools-already-exist">The tools already exist</h2>
+<p>NIST released its main <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" target="_blank" rel="noopener">post-quantum standards</a> in August 2024: ML-KEM for agreeing keys, ML-DSA and SLH-DSA for signatures. Cloudflare says nearly 73% of its human traffic is <a href="https://blog.cloudflare.com/radar-2026-year-in-review/" target="_blank" rel="noopener">already post-quantum encrypted</a>.</p>
+<p>One bit of good news: not everything has to change. NIST says AES-128 will remain secure for decades. The work is mostly in key exchange and signatures.</p>
+<h2 id="what-a-normal-team-can-do-now">What a normal team can do now</h2>
+<p><strong>List where you use encryption.</strong> TLS, VPNs, signed tokens, backups, file storage, partner connections. Most teams don't have this list, and nothing else can start without it.</p>
+<p><strong>Protect the data that must stay secret the longest.</strong> Health records and identity data matter for decades. A one-time code matters for minutes. Start with the first kind.</p>
+<p><strong>Make algorithms easy to swap.</strong> Keep crypto choices in one place and in configuration, not spread across the code. You will thank yourself even if quantum computers take much longer than people expect.</p>
+<p><strong>Ask your vendors for their plan.</strong> A lot of your encryption is inside products you buy. A short email today is cheaper than a surprise later.</p>
+<p>None of this needs a big budget. The list is the first step, and one person can start it this week.</p>
+<p>Where would your team start?</p>
+  </div>
+  
+  <aside class="article-cta">
+    <p>I write one idea like this every few days on LinkedIn, usually with a 30-second reel.</p>
+    <a class="btn btn--primary" href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener">Follow on LinkedIn</a>
+    <a class="btn" href="../../#ask">Ask me about it</a>
+  </aside>
+  <nav class="article-nav" aria-label="More posts"><a href="../rogue-agents/" rel="prev"><span class="mono">← Previous</span>What two AI agent tests teach us about giving agents room</a><span></span></nav>
+</article>
+</main>
+<footer class="footer mono">
+  <span>© 2026 Dheeraj Balodia</span>
+  <ul class="social social--foot" aria-label="Elsewhere"><li><a href="https://www.linkedin.com/in/dbalodia" target="_blank" rel="noopener me">LinkedIn</a></li><li><a href="https://github.com/db-sc" target="_blank" rel="noopener me">GitHub</a></li><li><a href="https://x.com/dbalodia" target="_blank" rel="noopener me">X</a></li><li><a href="https://www.youtube.com/@dbalodia" target="_blank" rel="noopener me">YouTube</a></li><li><a href="https://medium.com/@dbroxx" target="_blank" rel="noopener me">Medium</a></li><li><a href="https://dev.to/dbalodia" target="_blank" rel="noopener me">DEV</a></li><li><a href="https://hashnode.com/@dbalodia" target="_blank" rel="noopener me">Hashnode</a></li><li><a href="https://www.quora.com/profile/Dheeraj-Balodia" target="_blank" rel="noopener me">Quora</a></li></ul>
+  <a href="../../feed.xml">RSS</a>
+</footer>
+<script src="../../assets/sub.js?v=11" defer></script>
+</body>
+</html>
