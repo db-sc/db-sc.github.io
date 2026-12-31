@@ -41,3 +41,5 @@ One bit of good news: not everything has to change. NIST says AES-128 will remai
 None of this needs a big budget. The list is the first step, and one person can start it this week.
 
 Where would your team start?
+
+This started as a [LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7544311434512592896/) with a one-minute reel.
